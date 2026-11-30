@@ -170,3 +170,8 @@
 .key-lineup-copy-4 .key-ingredient-description{margin:0 0 22px}
 .key-lineup-copy-4 .key-ingredient-description:last-of-type{margin-bottom:15px}
 
+
+
+/* 4·5번 박스 텍스트 위치 미세 조정 */
+.key-lineup-copy-4{top:130px}
+.key-lineup-copy-5{left:120px}
