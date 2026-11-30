@@ -1864,6 +1864,11 @@ body {
         justify-self: start;
     }
 
+    /* Pull each following category 10px closer to the previous one */
+    .category-section .category-item:nth-child(n + 2) {
+        margin-top: -10px;
+    }
+
     .category-section .category-item img {
         display: block;
         width: auto;
