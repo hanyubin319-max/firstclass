@@ -1849,8 +1849,8 @@ body {
     }
 
     .category-section .category-item:nth-child(2) {
-        justify-self: start;
-        margin-left: -10px;
+        justify-self: end;
+        margin-left: 0;
         position: static;
         transform: none;
     }
