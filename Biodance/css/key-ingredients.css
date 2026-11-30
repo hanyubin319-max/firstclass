@@ -441,8 +441,8 @@
   }
   .key-ingredients-product-strip img{
     display:block;
-    width:calc((100% - 80px) / 5);
-    max-width:220px;
+    width:100px;
+    max-width:100px;
     height:auto;
     object-fit:contain;
   }
@@ -527,9 +527,9 @@
   }
   .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-product-strip img{
     display:block;
-    width:auto;
+    width:100px;
     height:auto;
-    max-width:none;
+    max-width:100px;
     flex:none;
     margin:0;
     padding:0 0 10px;
