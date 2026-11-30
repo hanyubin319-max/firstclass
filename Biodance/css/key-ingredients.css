@@ -231,3 +231,9 @@
   }
   .key-ingredients-new-lineup{display:none}
 }
+
+
+/* PC 화면에서는 기존 카드형 라인업 완전히 숨김 */
+@media(min-width:701px){
+  .key-ingredients-page .key-ingredients-existing-group{display:none!important}
+}
