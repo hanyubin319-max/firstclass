@@ -1528,3 +1528,26 @@ html.is-wheel-animating {
     transform: translateY(-50%) !important;
   }
 }
+
+
+/* Desktop page 5 Brand-04: exact image dimensions and 27px bottom spacing */
+@media (min-width: 701px) {
+  .brand-story-page-section.page-5 .brand-story-frame:has(> .brand-story-content-image) {
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  .brand-story-page-section.page-5 .brand-story-frame > .brand-story-content-image {
+    position: absolute !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: 27px !important;
+    left: 50% !important;
+    width: 973px !important;
+    height: 700px !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: fill !important;
+    transform: translateX(-50%) !important;
+  }
+}
