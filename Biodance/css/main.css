@@ -5608,3 +5608,22 @@ body {
         margin: 0;
     }
 }
+
+
+/* Woni's Pick: scale the badge with each product image on mobile. */
+@media (max-width: 700px) {
+    .model-pick-grid .model-pick-item .model-pick-image-frame {
+        container-type: inline-size;
+    }
+
+    .model-pick-grid .model-pick-image-frame .product-label.label-woni-pick {
+        top: clamp(5px, 3.6cqi, 9px) !important;
+        right: clamp(5px, 3.6cqi, 9px) !important;
+        width: clamp(42px, 28cqi, 70px) !important;
+        min-width: 0 !important;
+        height: clamp(16px, 8.8cqi, 22px) !important;
+        padding: 0 !important;
+        font-size: clamp(8px, 5.6cqi, 14px) !important;
+        box-sizing: border-box;
+    }
+}
