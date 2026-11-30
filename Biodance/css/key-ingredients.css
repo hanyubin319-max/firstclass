@@ -159,3 +159,9 @@
 .key-lineup-copy-4 .key-ingredient-description,
 .key-lineup-copy-5 .key-ingredient-title,
 .key-lineup-copy-5 .key-ingredient-description{color:#fff}
+
+
+/* 라인업 텍스트 간격 조정 */
+.key-lineup-copy-4{top:130px}
+.key-lineup-copy-2{bottom:50px}
+.key-lineup-copy-3{bottom:50px;left:130px}
