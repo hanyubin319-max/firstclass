@@ -5565,3 +5565,12 @@ body {
         object-fit: cover;
     }
 }
+
+
+/* Offset the first category image 20px from the left edge of its item frame. */
+@media (max-width: 600px) {
+    .category-section .category-item:nth-child(1) img {
+        align-self: flex-start;
+        margin-left: 20px;
+    }
+}
