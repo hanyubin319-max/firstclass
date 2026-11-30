@@ -503,56 +503,49 @@
 }
 
 
-/* 모바일: lineup 이미지는 카드 바깥 왼쪽에 세로 배치하고 각 이미지 사이에 가로 구분선 */
+/* 모바일: 각 Lineup 이미지와 해당 카드 박스를 한 행에 나란히 배치 */
 @media screen and (max-width:700px){
   .key-ingredients-page .key-ingredients-mobile-layout{
-    display:flex;
+    display:grid;
+    grid-template-columns:100px minmax(0,1fr);
     align-items:stretch;
-    gap:10px;
+    column-gap:10px;
+    row-gap:24px;
     width:100%;
     margin:32px auto 48px;
   }
-  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-product-strip{
-    display:flex;
-    order:0;
-    flex:0 0 auto;
-    flex-direction:column;
-    align-items:flex-start;
-    justify-content:flex-start;
-    gap:0;
-    width:auto;
-    margin:0;
-    padding:0;
-    border:0;
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-product-strip,
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-existing-group,
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-existing-group .key-ingredients-list{
+    display:contents;
   }
   .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-product-strip img{
     display:block;
+    grid-column:1;
     width:100px;
-    height:auto;
     max-width:100px;
-    flex:none;
+    height:auto;
+    align-self:center;
+    justify-self:start;
     margin:0;
-    padding:0 0 10px;
-    object-fit:unset;
+    padding:0;
+    object-fit:contain;
     border:0;
   }
-  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-product-strip img:not(:last-child){
-    margin-bottom:10px;
-    border-bottom:1px solid #b8b8b8;
-  }
-  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-existing-group{
-    display:block;
-    order:1;
-    flex:1 1 0;
-    min-width:0;
-    width:auto;
-  }
-  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-existing-group .key-ingredients-list{
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-product-strip img:nth-child(1){grid-row:1}
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-product-strip img:nth-child(2){grid-row:2}
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-product-strip img:nth-child(3){grid-row:3}
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-product-strip img:nth-child(4){grid-row:4}
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-product-strip img:nth-child(5){grid-row:5}
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredient-card{
+    grid-column:2;
     width:100%;
+    min-width:0;
     margin:0;
   }
-  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-existing-group .key-ingredient-card{
-    width:100%;
-    min-width:0;
-  }
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredient-card:nth-child(1){grid-row:1}
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredient-card:nth-child(2){grid-row:2}
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredient-card:nth-child(3){grid-row:3}
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredient-card:nth-child(4){grid-row:4}
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredient-card:nth-child(5){grid-row:5}
 }
