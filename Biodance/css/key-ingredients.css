@@ -296,3 +296,7 @@
 @media(min-width:701px){
   .key-lineup-copy-4{right:60px}
 }
+
+
+/* 모든 라인업 카테고리 텍스트 색상 */
+.key-ingredient-category{color:var(--neutral-charcoal)}
