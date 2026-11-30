@@ -310,20 +310,7 @@ body,
   pointer-events: none;
 }
 
-/* Page 5: fix Brand-04 image position 27px from the bottom of its pink frame */
-.brand-story-page-section.page-5 .brand-story-frame:has(.brand-story-content-image) {
-  position: relative !important;
-  overflow: hidden !important;
-}
-
-.brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
-  position: absolute !important;
-  top: auto !important;
-  bottom: 27px !important;
-  left: 50% !important;
-  transform: translateX(-50%);
-  margin: 0 !important;
-}
+/* Page 5 uses the same natural image sizing and centering as pages 2~4. */
 
 .brand-story-content-index {
   display: block;
@@ -1418,38 +1405,7 @@ html.is-wheel-animating {
 }
 
 
-/* Desktop page 5: fill the entire Brand-04 frame while keeping the model's eyes in view */
-@media (min-width: 701px) {
-  .brand-story-page-section.page-5 .brand-story-frame:has(.brand-story-content-image) {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
-    position: absolute !important;
-    inset: 0 !important;
-    top: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    object-fit: cover !important;
-    object-position: center 18% !important;
-    transform: none !important;
-    z-index: 0 !important;
-  }
-
-  .brand-story-page-section.page-5 .brand-story-content {
-    z-index: 2;
-  }
-
-  .brand-story-motion-ready .brand-story-page-section.page-5.is-active .brand-story-content-image {
-    animation-name: brandStoryImageEnter;
-  }
-}
+/* Page 5 image keeps the original dimensions and positioning used by the other Brand panels. */
 
 
 /* Brand Story mobile footer: keep navigation links in two balanced columns */
