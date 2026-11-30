@@ -1818,7 +1818,7 @@ body {
     .category-section {
         min-height: 0;
         height: auto;
-        padding: 24px 20px 40px;
+        padding: 0 20px;
     }
 
     .category-section .category-list {
@@ -1826,7 +1826,7 @@ body {
         grid-template-columns: minmax(0, 1fr);
         width: 100%;
         height: auto;
-        gap: 12px;
+        gap: 0;
     }
 
     .category-section .category-item {
