@@ -5567,18 +5567,13 @@ body {
 }
 
 
-/* Mobile: position the first category image 20px from its full-width item frame. */
+/* Mobile: shift the first category item as one unit so its image and label stay aligned. */
 @media (max-width: 600px) {
     .category-section .category-item:nth-child(1) {
-        width: 100%;
-        align-items: flex-start;
+        transform: translateX(20px);
     }
 
     .category-section .category-item:nth-child(1) img {
-        margin-left: 20px;
-    }
-
-    .category-section .category-item:nth-child(1) span {
-        align-self: center;
+        margin-left: 0;
     }
 }
