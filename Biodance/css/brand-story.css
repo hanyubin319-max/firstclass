@@ -1511,3 +1511,20 @@ html.is-wheel-animating {
     background-position: center center !important;
   }
 }
+
+
+/* Desktop page 5: vertically center both Brand-04 image and Confidence copy.
+   Keep the image's existing width and height unchanged. */
+@media (min-width: 701px) {
+  .brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .brand-story-page-section.page-5 .brand-story-content {
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+  }
+}
