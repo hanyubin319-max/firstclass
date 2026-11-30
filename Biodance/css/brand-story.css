@@ -1416,3 +1416,29 @@ html.is-wheel-animating {
     word-break: keep-all;
   }
 }
+
+
+/* Desktop page 5: keep Brand-04 artwork from expanding into the copy area */
+@media (min-width: 701px) {
+  .brand-story-page-section.page-5 .brand-story-frame:has(.brand-story-content-image) {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
+    top: auto !important;
+    bottom: 27px !important;
+    left: 50% !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 72% !important;
+    max-height: 42% !important;
+    object-fit: contain;
+    transform: translateX(-50%) !important;
+    z-index: 1;
+  }
+
+  .brand-story-page-section.page-5 .brand-story-content {
+    z-index: 2;
+  }
+}
