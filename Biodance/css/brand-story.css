@@ -1418,7 +1418,7 @@ html.is-wheel-animating {
 }
 
 
-/* Desktop page 5: raise Brand-04 image so the model's eyes remain visible */
+/* Desktop page 5: fill the entire Brand-04 frame while keeping the model's eyes in view */
 @media (min-width: 701px) {
   .brand-story-page-section.page-5 .brand-story-frame:has(.brand-story-content-image) {
     position: relative;
@@ -1426,16 +1426,20 @@ html.is-wheel-animating {
   }
 
   .brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
-    top: 43% !important;
-    bottom: auto !important;
-    left: 50% !important;
-    width: auto !important;
-    height: auto !important;
-    max-width: 88% !important;
-    max-height: 58% !important;
-    object-fit: contain;
-    transform: translate(-50%, -50%) !important;
-    z-index: 1 !important;
+    position: absolute !important;
+    inset: 0 !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center 18% !important;
+    transform: none !important;
+    z-index: 0 !important;
   }
 
   .brand-story-page-section.page-5 .brand-story-content {
@@ -1504,7 +1508,7 @@ html.is-wheel-animating {
 }
 
 .brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
-  z-index: -1 !important;
+  z-index: 0 !important;
 }
 
 .brand-story-page-section.page-5 .brand-story-frame .brand-story-content {
