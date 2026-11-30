@@ -1852,7 +1852,7 @@ body {
         justify-self: start;
         margin-left: 0;
         position: relative;
-        left: -10px;
+        left: 0;
         transform: none;
     }
 
