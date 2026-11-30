@@ -310,7 +310,20 @@ body,
   pointer-events: none;
 }
 
-/* Page 5 uses the same natural image sizing and centering as pages 2~4. */
+/* Page 5: fix Brand-04 image position 27px from the bottom of its pink frame */
+.brand-story-page-section.page-5 .brand-story-frame:has(.brand-story-content-image) {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
+  position: absolute !important;
+  top: auto !important;
+  bottom: 27px !important;
+  left: 50% !important;
+  transform: translateX(-50%);
+  margin: 0 !important;
+}
 
 .brand-story-content-index {
   display: block;
@@ -1326,228 +1339,4 @@ html.is-wheel-animating {
   .brand-story-content-title { font-size: 26px; }
   .brand-story-content-subtitle { font-size: 16px; }
   .brand-story-content-copy p { font-size: 12px; }
-}
-
-
-/* Mobile Brand Story: keep each Brand image and its copy in one clipped frame */
-@media (max-width: 700px) {
-  .brand-story-page-section.page-2 .brand-story-frame:has(.brand-story-content-image),
-  .brand-story-page-section.page-3 .brand-story-frame:has(.brand-story-content-image),
-  .brand-story-page-section.page-4 .brand-story-frame:has(.brand-story-content-image),
-  .brand-story-page-section.page-5 .brand-story-frame:has(.brand-story-content-image) {
-    position: absolute;
-    top: 42%;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    max-width: 100%;
-    height: 58%;
-    overflow: hidden;
-    isolation: isolate;
-  }
-
-  .brand-story-page-section.page-2 .brand-story-frame:has(.brand-story-content-image) .brand-story-content-image,
-  .brand-story-page-section.page-3 .brand-story-frame:has(.brand-story-content-image) .brand-story-content-image,
-  .brand-story-page-section.page-4 .brand-story-frame:has(.brand-story-content-image) .brand-story-content-image,
-  .brand-story-page-section.page-5 .brand-story-frame:has(.brand-story-content-image) .brand-story-content-image {
-    z-index: 0;
-    max-width: 100%;
-    max-height: 100%;
-  }
-
-  .brand-story-page-section.page-2 .brand-story-content,
-  .brand-story-page-section.page-3 .brand-story-content,
-  .brand-story-page-section.page-4 .brand-story-content,
-  .brand-story-page-section.page-5 .brand-story-content {
-    position: absolute;
-    z-index: 2;
-    top: 50%;
-    bottom: auto;
-    left: 0;
-    right: 0;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    max-height: calc(100% - 32px);
-    overflow: hidden;
-    box-sizing: border-box;
-    padding: clamp(16px, 5vw, 26px);
-    transform: translateY(-50%);
-  }
-
-  .brand-story-page-section.page-2 .brand-story-content-copy,
-  .brand-story-page-section.page-3 .brand-story-content-copy,
-  .brand-story-page-section.page-4 .brand-story-content-copy,
-  .brand-story-page-section.page-5 .brand-story-content-copy,
-  .brand-story-page-section.page-2 .brand-story-content-copy p,
-  .brand-story-page-section.page-3 .brand-story-content-copy p,
-  .brand-story-page-section.page-4 .brand-story-content-copy p,
-  .brand-story-page-section.page-5 .brand-story-content-copy p {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    overflow-wrap: break-word;
-    word-break: keep-all;
-  }
-
-  .brand-story-page-section.page-2 .brand-story-content-title,
-  .brand-story-page-section.page-3 .brand-story-content-title,
-  .brand-story-page-section.page-4 .brand-story-content-title,
-  .brand-story-page-section.page-5 .brand-story-content-title,
-  .brand-story-page-section.page-2 .brand-story-content-subtitle,
-  .brand-story-page-section.page-3 .brand-story-content-subtitle,
-  .brand-story-page-section.page-4 .brand-story-content-subtitle,
-  .brand-story-page-section.page-5 .brand-story-content-subtitle {
-    max-width: 100%;
-    overflow-wrap: break-word;
-    word-break: keep-all;
-  }
-}
-
-
-/* Page 5 image keeps the original dimensions and positioning used by the other Brand panels. */
-
-
-/* Brand Story mobile footer: keep navigation links in two balanced columns */
-@media (max-width: 700px) {
-  #wrap > .biodance-footer > .brand-story-footer-inner {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 28px !important;
-  }
-
-  #wrap > .biodance-footer .biodance-footer-nav-frame {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: flex-start !important;
-    justify-content: flex-start !important;
-    width: 100% !important;
-    gap: 24px !important;
-    text-align: left !important;
-  }
-
-  #wrap > .biodance-footer .biodance-footer-nav-list {
-    display: flex !important;
-    flex: 1 1 0 !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    width: 50% !important;
-    min-width: 0 !important;
-    gap: 8px !important;
-    text-align: left !important;
-  }
-
-  #wrap > .biodance-footer .biodance-footer-nav-list a,
-  #wrap > .biodance-footer .biodance-footer-nav-list a p {
-    width: 100% !important;
-    text-align: left !important;
-    overflow-wrap: anywhere;
-  }
-}
-
-
-/* Desktop page 4: show the complete Brand-4 photo without cropping the model's eyes */
-@media (min-width: 701px) {
-  .brand-story-page-section.page-4 .brand-story-frame.image-brand-4 {
-    background-size: contain !important;
-    background-position: center center !important;
-    background-repeat: no-repeat !important;
-  }
-}
-
-
-/* Page 5: enforce the intended stacking order in every viewport */
-.brand-story-page-section.page-5 .brand-story-frame:has(.brand-story-content-image) {
-  position: relative !important;
-  isolation: isolate !important;
-}
-
-.brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
-  z-index: 0 !important;
-}
-
-.brand-story-page-section.page-5 .brand-story-frame .brand-story-content {
-  position: absolute !important;
-  z-index: 10 !important;
-}
-
-
-/* Desktop Brand Story panels: remove white gutters between the color panel and photo */
-@media (min-width: 1201px) {
-  .brand-story-page-section.page-2,
-  .brand-story-page-section.page-3,
-  .brand-story-page-section.page-4,
-  .brand-story-page-section.page-5 {
-    display: flex !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    gap: 0 !important;
-    justify-content: stretch !important;
-  }
-
-  .brand-story-page-section.page-2 .brand-story-frame:not([class*="image-brand-"]),
-  .brand-story-page-section.page-3 .brand-story-frame:not([class*="image-brand-"]),
-  .brand-story-page-section.page-4 .brand-story-frame:not([class*="image-brand-"]),
-  .brand-story-page-section.page-5 .brand-story-frame:not([class*="image-brand-"]) {
-    flex: 0 0 26% !important;
-    width: 26% !important;
-    max-width: 26% !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-  }
-
-  .brand-story-page-section.page-2 .brand-story-frame[class*="image-brand-"],
-  .brand-story-page-section.page-3 .brand-story-frame[class*="image-brand-"],
-  .brand-story-page-section.page-4 .brand-story-frame[class*="image-brand-"],
-  .brand-story-page-section.page-5 .brand-story-frame[class*="image-brand-"] {
-    flex: 0 0 74% !important;
-    width: 74% !important;
-    max-width: 74% !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    background-size: cover !important;
-    background-position: center center !important;
-  }
-}
-
-
-/* Desktop page 5: vertically center both Brand-04 image and Confidence copy.
-   Keep the image's existing width and height unchanged. */
-@media (min-width: 701px) {
-  .brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
-    top: 50% !important;
-    bottom: auto !important;
-    transform: translate(-50%, -50%) !important;
-  }
-
-  .brand-story-page-section.page-5 .brand-story-content {
-    top: 50% !important;
-    bottom: auto !important;
-    transform: translateY(-50%) !important;
-  }
-}
-
-
-/* Desktop page 5 Brand-04: exact image dimensions and 27px bottom spacing */
-@media (min-width: 701px) {
-  .brand-story-page-section.page-5 .brand-story-frame:has(> .brand-story-content-image) {
-    position: relative !important;
-    overflow: visible !important;
-  }
-
-  .brand-story-page-section.page-5 .brand-story-frame > .brand-story-content-image {
-    position: absolute !important;
-    top: auto !important;
-    right: auto !important;
-    bottom: 27px !important;
-    left: 50% !important;
-    width: 973px !important;
-    height: 700px !important;
-    max-width: none !important;
-    max-height: none !important;
-    object-fit: fill !important;
-    transform: translateX(-50%) !important;
-  }
 }
