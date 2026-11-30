@@ -1495,3 +1495,18 @@ html.is-wheel-animating {
     background-repeat: no-repeat !important;
   }
 }
+
+
+/* Page 5: keep Confidence copy in front of the Brand-04 artwork */
+.brand-story-page-section.page-5 .brand-story-frame:has(.brand-story-content-image) {
+  isolation: isolate;
+}
+
+.brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
+  z-index: 0 !important;
+}
+
+.brand-story-page-section.page-5 .brand-story-frame .brand-story-content {
+  position: absolute;
+  z-index: 5 !important;
+}
