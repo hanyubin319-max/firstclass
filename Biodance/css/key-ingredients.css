@@ -503,7 +503,7 @@
 }
 
 
-/* 모바일: 별도 lineup 이미지와 기존 카드형 콘텐츠를 좌우로 함께 표시 */
+/* 모바일: lineup 이미지는 박스 바깥의 같은 프레임 왼쪽에 세로 배치 */
 @media screen and (max-width:700px){
   .key-ingredients-page .key-ingredients-mobile-layout{
     display:flex;
@@ -517,27 +517,24 @@
     order:0;
     flex:0 0 auto;
     flex-direction:column;
-    justify-content:flex-start;
     align-items:flex-start;
+    justify-content:flex-start;
     gap:0;
     width:auto;
     margin:0;
+    padding-right:10px;
+    border-right:1px solid #b8b8b8;
   }
   .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-product-strip img{
     display:block;
-    box-sizing:content-box;
     width:auto;
     height:auto;
     max-width:none;
-    flex:0 0 auto;
-    padding:0 0 10px;
-    margin:0 0 10px;
+    flex:none;
+    margin:0;
+    padding:0;
     object-fit:unset;
-    border-bottom:1px solid #b8b8b8;
-  }
-  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-product-strip img:last-child{
-    border-bottom:0;
-    margin-bottom:0;
+    border:0;
   }
   .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-existing-group{
     display:block;
