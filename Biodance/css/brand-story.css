@@ -1340,3 +1340,79 @@ html.is-wheel-animating {
   .brand-story-content-subtitle { font-size: 16px; }
   .brand-story-content-copy p { font-size: 12px; }
 }
+
+
+/* Mobile Brand Story: keep each Brand image and its copy in one clipped frame */
+@media (max-width: 700px) {
+  .brand-story-page-section.page-2 .brand-story-frame:has(.brand-story-content-image),
+  .brand-story-page-section.page-3 .brand-story-frame:has(.brand-story-content-image),
+  .brand-story-page-section.page-4 .brand-story-frame:has(.brand-story-content-image),
+  .brand-story-page-section.page-5 .brand-story-frame:has(.brand-story-content-image) {
+    position: absolute;
+    top: 42%;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 58%;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .brand-story-page-section.page-2 .brand-story-frame:has(.brand-story-content-image) .brand-story-content-image,
+  .brand-story-page-section.page-3 .brand-story-frame:has(.brand-story-content-image) .brand-story-content-image,
+  .brand-story-page-section.page-4 .brand-story-frame:has(.brand-story-content-image) .brand-story-content-image,
+  .brand-story-page-section.page-5 .brand-story-frame:has(.brand-story-content-image) .brand-story-content-image {
+    z-index: 0;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .brand-story-page-section.page-2 .brand-story-content,
+  .brand-story-page-section.page-3 .brand-story-content,
+  .brand-story-page-section.page-4 .brand-story-content,
+  .brand-story-page-section.page-5 .brand-story-content {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(100% - 32px);
+    overflow: hidden;
+    box-sizing: border-box;
+    padding: clamp(16px, 5vw, 26px);
+    transform: translateY(-50%);
+  }
+
+  .brand-story-page-section.page-2 .brand-story-content-copy,
+  .brand-story-page-section.page-3 .brand-story-content-copy,
+  .brand-story-page-section.page-4 .brand-story-content-copy,
+  .brand-story-page-section.page-5 .brand-story-content-copy,
+  .brand-story-page-section.page-2 .brand-story-content-copy p,
+  .brand-story-page-section.page-3 .brand-story-content-copy p,
+  .brand-story-page-section.page-4 .brand-story-content-copy p,
+  .brand-story-page-section.page-5 .brand-story-content-copy p {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+    word-break: keep-all;
+  }
+
+  .brand-story-page-section.page-2 .brand-story-content-title,
+  .brand-story-page-section.page-3 .brand-story-content-title,
+  .brand-story-page-section.page-4 .brand-story-content-title,
+  .brand-story-page-section.page-5 .brand-story-content-title,
+  .brand-story-page-section.page-2 .brand-story-content-subtitle,
+  .brand-story-page-section.page-3 .brand-story-content-subtitle,
+  .brand-story-page-section.page-4 .brand-story-content-subtitle,
+  .brand-story-page-section.page-5 .brand-story-content-subtitle {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-break: keep-all;
+  }
+}
