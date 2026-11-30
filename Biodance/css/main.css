@@ -5567,13 +5567,24 @@ body {
 }
 
 
-/* Mobile: shift the first category item as one unit so its image and label stay aligned. */
+/* Mobile: keep the first category image above its label and inset the whole item 20px. */
 @media (max-width: 600px) {
     .category-section .category-item:nth-child(1) {
-        transform: translateX(20px);
+        position: relative;
+        left: 20px;
+        transform: none;
+        width: max-content;
+        align-items: center;
     }
 
     .category-section .category-item:nth-child(1) img {
-        margin-left: 0;
+        display: block;
+        margin: 0;
+    }
+
+    .category-section .category-item:nth-child(1) span {
+        display: block;
+        position: static;
+        margin: 0;
     }
 }
