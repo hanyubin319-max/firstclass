@@ -1867,21 +1867,28 @@ body {
         justify-self: start;
     }
 
-    /* Review-to-Event gap stays unchanged; overlap later category frames by an extra 10px */
+    /* Keep the existing row spacing; move each later frame upward by 10px */
     .category-section .category-item:nth-child(2) {
         margin-top: -30px;
     }
 
+    .category-section .category-item:nth-child(n + 3) {
+        position: relative;
+    }
+
     .category-section .category-item:nth-child(3) {
         margin-top: -50px;
+        top: -10px;
     }
 
     .category-section .category-item:nth-child(4) {
         margin-top: -60px;
+        top: -20px;
     }
 
     .category-section .category-item:nth-child(5) {
         margin-top: -70px;
+        top: -30px;
     }
 
     .category-section .category-item img {
