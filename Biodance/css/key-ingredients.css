@@ -415,11 +415,15 @@
 /* 모든 라인업 카테고리 텍스트를 차콜로 통일 (이미지형 라인업의 회색 지정 덮어쓰기) */
 .key-lineup-copy .key-ingredient-category{color:var(--neutral-charcoal)}
 
-/* 모바일 라인업 카드 세로 길이 고정 */
-@media(max-width:700px){
-  .key-ingredients-existing-group .key-ingredient-card{
-    height:250px;
-    min-height:250px;
-    aspect-ratio:auto;
+
+
+/* 모바일 라인업 카드 높이 고정: flex-basis까지 함께 재설정 */
+@media screen and (max-width:700px){
+  .key-ingredients-page .key-ingredients-existing-group .key-ingredients-list .key-ingredient-card{
+    height:250px !important;
+    min-height:250px !important;
+    max-height:250px !important;
+    flex:0 0 250px !important;
+    aspect-ratio:auto !important;
   }
 }
