@@ -1850,9 +1850,8 @@ body {
 
     .category-section .category-item:nth-child(2) {
         justify-self: start;
-        margin-left: 0;
-        position: relative;
-        left: 0;
+        margin-left: -10px;
+        position: static;
         transform: none;
     }
 
