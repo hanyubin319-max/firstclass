@@ -243,3 +243,18 @@
 @media(min-width:701px){
   .key-ingredients-intro{margin-bottom:50px}
 }
+
+
+/* PC 라인업 첫 이미지 위쪽과 마지막 이미지 아래쪽 모서리 */
+@media(min-width:701px){
+  .key-ingredients-new-lineup .key-lineup-box:first-child,
+  .key-ingredients-new-lineup .key-lineup-box:first-child>img{
+    border-top-left-radius:60px;
+    border-top-right-radius:60px;
+  }
+  .key-ingredients-new-lineup .key-lineup-box:last-child,
+  .key-ingredients-new-lineup .key-lineup-box:last-child>img{
+    border-bottom-left-radius:60px;
+    border-bottom-right-radius:60px;
+  }
+}
