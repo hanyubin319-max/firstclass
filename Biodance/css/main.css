@@ -5570,7 +5570,7 @@ body {
 
 
 
-/* Responsive spacing for the homepage Instagram tiles on mobile. */
+/* Responsive gaps only: preserve the original Instagram image-group dimensions. */
 @media (max-width: 700px) {
     .instagram-image-row {
         --instagram-mobile-gap: clamp(4px, 1.2vw, 9px);
@@ -5578,14 +5578,7 @@ body {
     }
 
     .instagram-image-row > .instagram-image-group {
-        width: calc(50% - (var(--instagram-mobile-gap) / 2));
-        flex: 0 0 calc(50% - (var(--instagram-mobile-gap) / 2));
         gap: var(--instagram-mobile-gap);
-    }
-
-    .instagram-image-row > .instagram-image-group > a {
-        flex-basis: 67%;
-        width: 67%;
     }
 
     .instagram-image-row > .instagram-image-group > .instagram-image-stack {
