@@ -1815,23 +1815,54 @@ body {
 
 @media (max-width: 600px) {
     .category-section {
-        min-height: 0;
-        padding: 40px 20px;
+        position: relative;
+        height: 760px;
+        min-height: 760px;
+        padding: 0;
     }
 
     .category-section .category-list {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 155px));
-        justify-content: center;
-        gap: 32px 25px;
+        position: static;
+        display: block;
+        width: 100%;
+        height: 100%;
     }
 
     .category-section .category-item {
-        width: 100%;
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 155px;
         flex-basis: auto;
         gap: 16px;
         font-size: 16px;
         line-height: 22px;
+    }
+
+    .category-section .category-item:nth-child(1) {
+        left: 55px;
+        top: 40px;
+    }
+
+    .category-section .category-item:nth-child(2) {
+        right: 20px;
+        top: 220px;
+    }
+
+    .category-section .category-item:nth-child(3) {
+        left: 20px;
+        top: 300px;
+    }
+
+    .category-section .category-item:nth-child(4) {
+        right: 40px;
+        top: 70px;
+    }
+
+    .category-section .category-item:nth-child(5) {
+        left: 20px;
+        top: 555px;
     }
 
     .category-section .category-item img {
