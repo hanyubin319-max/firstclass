@@ -1826,7 +1826,7 @@ body {
         grid-template-columns: minmax(0, 1fr);
         width: 100%;
         height: auto;
-        gap: 36px;
+        gap: 12px;
     }
 
     .category-section .category-item {
