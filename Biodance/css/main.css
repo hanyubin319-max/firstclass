@@ -1819,6 +1819,7 @@ body {
         min-height: 0;
         height: auto;
         padding: 0 60px;
+        padding-left: 20px;
     }
 
     .category-section .category-list {
@@ -5590,8 +5591,10 @@ body {
 /* Mobile: keep the first category image above its label and inset the whole item 20px. */
 @media (max-width: 600px) {
     .category-section .category-item:nth-child(1) {
-        position: relative;
-        left: 20px;
+        position: static;
+        left: auto;
+        justify-self: start;
+        margin-left: 0;
         transform: none;
         width: max-content;
         align-items: center;
