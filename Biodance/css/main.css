@@ -5567,10 +5567,18 @@ body {
 }
 
 
-/* Offset the first category image 20px from the left edge of its item frame. */
+/* Mobile: position the first category image 20px from its full-width item frame. */
 @media (max-width: 600px) {
+    .category-section .category-item:nth-child(1) {
+        width: 100%;
+        align-items: flex-start;
+    }
+
     .category-section .category-item:nth-child(1) img {
-        align-self: flex-start;
         margin-left: 20px;
+    }
+
+    .category-section .category-item:nth-child(1) span {
+        align-self: center;
     }
 }
