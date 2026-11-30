@@ -5492,31 +5492,29 @@ body {
     text-decoration: none;
 }
 
-/* Woni's Pick homepage badges and product row spacing */
+/* Woni's Pick homepage: reuse the same text badge as Best Sellers. */
 .model-pick-grid .model-pick-image-frame .product-label.label-woni-pick {
     top: 9px;
-    left: 9px;
-    right: auto;
-    display: block;
-    width: 52px;
-    min-width: 0;
-    height: 52px;
+    right: 9px;
+    left: auto;
+    display: flex;
+    width: 70px;
+    min-width: 70px;
+    height: 22px;
     padding: 0;
-    overflow: hidden;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
     border: 0;
-    border-radius: 0;
-    background: transparent;
+    border-radius: 4px;
+    background: var(--brand-rose);
+    color: var(--neutral-white);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
     pointer-events: none;
-}
-
-.product-label.label-woni-pick img {
-    position: absolute;
-    top: -19.23%;
-    left: -21.15%;
-    display: block;
-    width: 675%;
-    max-width: none;
-    height: auto;
 }
 
 .model-pick-grid {
@@ -5621,17 +5619,24 @@ body {
 }
 
 
-/* Reuse the original award badge artwork from Best product-2.png. */
+/* Match the existing Best Sellers WONI PICK badge on mobile. */
 @media (max-width: 700px) {
     .model-pick-grid .model-pick-item .model-pick-image-frame {
         container-type: inline-size;
+        --badge-edge: clamp(6px, 3cqi, 14px);
+        --badge-woni-width: clamp(44px, 16cqi, 70px);
     }
 
     .model-pick-grid .model-pick-image-frame .product-label.label-woni-pick {
-        top: clamp(5px, 3.6cqi, 9px) !important;
-        left: clamp(5px, 3.6cqi, 9px) !important;
-        right: auto !important;
-        width: clamp(42px, 20cqi, 52px) !important;
-        height: clamp(42px, 20cqi, 52px) !important;
+        top: 9px !important;
+        right: var(--badge-edge) !important;
+        left: auto !important;
+        width: var(--badge-woni-width) !important;
+        min-width: 0 !important;
+        height: 18px !important;
+        padding: 0 2cqi !important;
+        box-sizing: border-box;
+        border-radius: 6px !important;
+        font-size: 10px !important;
     }
 }
