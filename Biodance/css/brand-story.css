@@ -1497,16 +1497,17 @@ html.is-wheel-animating {
 }
 
 
-/* Page 5: keep Confidence copy in front of the Brand-04 artwork */
+/* Page 5: enforce the intended stacking order in every viewport */
 .brand-story-page-section.page-5 .brand-story-frame:has(.brand-story-content-image) {
-  isolation: isolate;
+  position: relative !important;
+  isolation: isolate !important;
 }
 
 .brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
-  z-index: 0 !important;
+  z-index: -1 !important;
 }
 
 .brand-story-page-section.page-5 .brand-story-frame .brand-story-content {
-  position: absolute;
-  z-index: 5 !important;
+  position: absolute !important;
+  z-index: 10 !important;
 }
