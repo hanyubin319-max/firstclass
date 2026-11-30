@@ -267,3 +267,7 @@
   .key-lineup-copy-4{top:110px}
   .key-lineup-copy-5{left:110px}
 }
+
+
+/* 원료적 특성 안내 문구 색상 */
+.key-ingredients-disclaimer{color:var(--neutral-gray)}
