@@ -1867,9 +1867,13 @@ body {
         justify-self: start;
     }
 
-    /* Pull each following category 10px closer to the previous one */
-    .category-section .category-item:nth-child(n + 2) {
+    /* Keep Review-to-Event spacing; tighten the remaining category gaps by 10px */
+    .category-section .category-item:nth-child(2) {
         margin-top: -30px;
+    }
+
+    .category-section .category-item:nth-child(n + 3) {
+        margin-top: -40px;
     }
 
     .category-section .category-item img {
