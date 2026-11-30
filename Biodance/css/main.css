@@ -1813,6 +1813,7 @@ body {
     }
 }
 
+/* Mobile: each category image and label move together as one group */
 @media (max-width: 600px) {
     .category-section {
         position: relative;
