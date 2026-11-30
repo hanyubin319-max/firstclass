@@ -1418,7 +1418,7 @@ html.is-wheel-animating {
 }
 
 
-/* Desktop page 5: keep Brand-04 artwork in the lower area, separate from header navigation */
+/* Desktop page 5: raise Brand-04 image so the model's eyes remain visible */
 @media (min-width: 701px) {
   .brand-story-page-section.page-5 .brand-story-frame:has(.brand-story-content-image) {
     position: relative;
@@ -1426,15 +1426,15 @@ html.is-wheel-animating {
   }
 
   .brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
-    top: auto !important;
-    bottom: 24px !important;
+    top: 43% !important;
+    bottom: auto !important;
     left: 50% !important;
     width: auto !important;
     height: auto !important;
-    max-width: 72% !important;
-    max-height: 30% !important;
+    max-width: 88% !important;
+    max-height: 58% !important;
     object-fit: contain;
-    transform: translateX(-50%) !important;
+    transform: translate(-50%, -50%) !important;
     z-index: 1 !important;
   }
 
