@@ -105,9 +105,9 @@
 .key-ingredients-existing-group .key-ingredients-list{width:100%;max-width:100%}
 
 /* 새 하이드로겔 라인업 이미지 박스 */
-.key-ingredients-new-lineup{position:relative;left:50%;display:flex;width:1700px;max-width:none;flex-direction:column;gap:0;margin:0;transform:translateX(-50%)}
-.key-lineup-box{position:relative;width:1700px;height:auto;overflow:hidden}
-.key-lineup-box>img{display:block;width:1700px;max-width:none;height:auto}
+.key-ingredients-new-lineup{position:relative;left:50%;display:flex;width:1800px;max-width:none;flex-direction:column;gap:0;margin:0;transform:translateX(-50%)}
+.key-lineup-box{position:relative;width:1800px;height:auto;overflow:hidden}
+.key-lineup-box>img{display:block;width:1800px;max-width:none;height:auto}
 .key-lineup-copy{position:absolute;z-index:1;display:flex;width:844px;max-width:calc(100% - 80px);flex-direction:column;align-items:flex-start;color:#fff}
 .key-lineup-copy .key-ingredient-title,
 .key-lineup-copy .key-ingredient-description,
@@ -169,3 +169,15 @@
 /* 4번 박스 문단 간격: 빈 줄용 br 대신 문단 여백으로 구분 */
 .key-lineup-copy-4 .key-ingredient-description{margin:0 0 22px}
 .key-lineup-copy-4 .key-ingredient-description:last-of-type{margin-bottom:15px}
+
+
+/* 1800px 이미지 크기에 맞춘 텍스트 위치 */
+.key-lineup-copy{width:893px}
+.key-lineup-copy-1{top:228px;left:42px}
+.key-lineup-copy-2{right:106px;bottom:53px}
+.key-lineup-copy-3{left:138px;bottom:53px}
+.key-lineup-copy-4{top:138px;right:32px}
+.key-lineup-copy-5{left:148px;bottom:53px}
+
+/* 4번 박스 문단 사이 불필요한 마진 제거 */
+.key-lineup-copy-4 .key-ingredient-description{margin:0}
