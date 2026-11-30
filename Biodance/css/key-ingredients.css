@@ -258,3 +258,12 @@
     border-bottom-right-radius:60px;
   }
 }
+
+
+/* PC 라인업 텍스트 및 제목 간격 최종 조정 */
+@media(min-width:701px){
+  .key-ingredients-intro{margin-bottom:80px}
+  .key-lineup-copy-1{top:205px}
+  .key-lineup-copy-4{top:110px}
+  .key-lineup-copy-5{left:110px}
+}
