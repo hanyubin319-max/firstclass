@@ -1485,3 +1485,13 @@ html.is-wheel-animating {
     overflow-wrap: anywhere;
   }
 }
+
+
+/* Desktop page 4: show the complete Brand-4 photo without cropping the model's eyes */
+@media (min-width: 701px) {
+  .brand-story-page-section.page-4 .brand-story-frame.image-brand-4 {
+    background-size: contain !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+  }
+}
