@@ -271,3 +271,10 @@
 
 /* 원료적 특성 안내 문구 색상 */
 .key-ingredients-disclaimer{color:var(--neutral-gray)}
+
+
+/* PC: 4번 라인업 텍스트 위치 및 문단 사이 여백 제거 */
+@media(min-width:701px){
+  .key-lineup-copy-4{top:90px}
+  .key-lineup-copy-4 .key-ingredient-description{margin-bottom:0}
+}
