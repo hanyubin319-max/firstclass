@@ -1818,7 +1818,7 @@ body {
     .category-section {
         min-height: 0;
         height: auto;
-        padding: 0 60px;
+        padding: 0 80px;
     }
 
     .category-section .category-list {
@@ -1827,6 +1827,7 @@ body {
         width: 100%;
         height: auto;
         margin: 0 auto;
+        padding-top: 24px;
         gap: 0;
     }
 
