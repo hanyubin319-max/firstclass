@@ -503,7 +503,7 @@
 }
 
 
-/* 모바일: lineup 이미지는 박스 바깥의 같은 프레임 왼쪽에 세로 배치 */
+/* 모바일: lineup 이미지는 카드 바깥 왼쪽에 세로 배치하고 각 이미지 사이에 가로 구분선 */
 @media screen and (max-width:700px){
   .key-ingredients-page .key-ingredients-mobile-layout{
     display:flex;
@@ -522,8 +522,8 @@
     gap:0;
     width:auto;
     margin:0;
-    padding-right:10px;
-    border-right:1px solid #b8b8b8;
+    padding:0;
+    border:0;
   }
   .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-product-strip img{
     display:block;
@@ -532,9 +532,13 @@
     max-width:none;
     flex:none;
     margin:0;
-    padding:0;
+    padding:0 0 10px;
     object-fit:unset;
     border:0;
+  }
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-product-strip img:not(:last-child){
+    margin-bottom:10px;
+    border-bottom:1px solid #b8b8b8;
   }
   .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-existing-group{
     display:block;
