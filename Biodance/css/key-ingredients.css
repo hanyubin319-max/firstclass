@@ -132,3 +132,30 @@
  .key-lineup-copy .key-ingredient-note{font-size:10px}
  .key-lineup-copy .key-ingredient-category{font-size:10px;padding:0 6px}
 }
+
+
+/* 4번: 오른쪽 위 텍스트 배치 */
+.key-lineup-copy-4{
+  top:170px;
+  right:30px;
+  left:auto;
+  text-align:right;
+  align-items:flex-end;
+}
+.key-lineup-copy-4 .key-ingredient-categories{justify-content:flex-end}
+
+/* 5번: 오른쪽 아래 텍스트 배치 */
+.key-lineup-copy-5{
+  left:140px;
+  bottom:50px;
+  right:auto;
+  text-align:left;
+  align-items:flex-start;
+}
+.key-lineup-copy-5 .key-ingredient-categories{justify-content:flex-start}
+
+/* 4·5번 텍스트는 카테고리를 제외하고 흰색 */
+.key-lineup-copy-4 .key-ingredient-title,
+.key-lineup-copy-4 .key-ingredient-description,
+.key-lineup-copy-5 .key-ingredient-title,
+.key-lineup-copy-5 .key-ingredient-description{color:#fff}
