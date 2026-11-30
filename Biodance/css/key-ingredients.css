@@ -501,3 +501,53 @@
     background:var(--neutral-cream);
   }
 }
+
+
+/* 모바일: 별도 lineup 이미지와 기존 카드형 콘텐츠를 좌우로 함께 표시 */
+@media screen and (max-width:700px){
+  .key-ingredients-page .key-ingredients-mobile-layout{
+    display:flex;
+    align-items:stretch;
+    gap:10px;
+    width:100%;
+    margin:32px auto 48px;
+  }
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-product-strip{
+    display:flex;
+    flex:0 0 22%;
+    flex-direction:column;
+    justify-content:flex-start;
+    gap:0;
+    width:22%;
+    margin:0;
+  }
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-product-strip img{
+    display:block;
+    box-sizing:border-box;
+    width:100%;
+    height:250px;
+    flex:0 0 250px;
+    padding:0 0 10px;
+    margin:0 0 10px;
+    object-fit:contain;
+    border-bottom:1px solid #b8b8b8;
+  }
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-product-strip img:last-child{
+    border-bottom:0;
+    margin-bottom:0;
+  }
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-existing-group{
+    display:block;
+    flex:1 1 0;
+    min-width:0;
+    width:auto;
+  }
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-existing-group .key-ingredients-list{
+    width:100%;
+    margin:0;
+  }
+  .key-ingredients-page .key-ingredients-mobile-layout .key-ingredients-existing-group .key-ingredient-card{
+    width:100%;
+    min-width:0;
+  }
+}
