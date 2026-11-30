@@ -5597,8 +5597,9 @@ body {
 /* Mobile: keep the first category image above its label and inset the whole item 20px. */
 @media (max-width: 600px) {
     .category-section .category-item:nth-child(1) {
-        position: static;
+        position: relative;
         left: auto;
+        top: 20px;
         justify-self: start;
         margin-left: 0;
         transform: none;
