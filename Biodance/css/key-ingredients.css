@@ -237,3 +237,9 @@
 @media(min-width:701px){
   .key-ingredients-page .key-ingredients-existing-group{display:none!important}
 }
+
+
+/* PC: 페이지 제목과 첫 번째 라인업 이미지 사이 간격 */
+@media(min-width:701px){
+  .key-ingredients-intro{margin-bottom:50px}
+}
