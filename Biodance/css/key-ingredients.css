@@ -427,3 +427,77 @@
     aspect-ratio:auto !important;
   }
 }
+
+
+/* 제품 라인업 이미지 5종: PC 제목과 메인 라인업 이미지 사이 */
+@media (min-width:701px){
+  .key-ingredients-product-strip{
+    display:flex;
+    width:100%;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    margin:0 auto 40px;
+  }
+  .key-ingredients-product-strip img{
+    display:block;
+    width:calc((100% - 80px) / 5);
+    max-width:220px;
+    height:auto;
+    object-fit:contain;
+  }
+}
+
+/* 모바일: 왼쪽 제품 이미지, 오른쪽 설명 박스 */
+@media screen and (max-width:700px){
+  .key-ingredients-product-strip{display:none}
+  .key-ingredients-page .key-ingredients-existing-group .key-ingredients-list{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    margin:32px auto 48px;
+  }
+  .key-ingredients-page .key-ingredients-existing-group .key-ingredient-card{
+    display:flex;
+    flex-direction:row;
+    align-items:stretch;
+    gap:10px;
+    width:100%;
+    height:250px !important;
+    min-height:250px !important;
+    max-height:250px !important;
+    flex:0 0 250px !important;
+    aspect-ratio:auto !important;
+    padding:0 0 10px;
+    margin:0 0 10px;
+    overflow:visible;
+    border:0;
+    border-bottom:1px solid #b8b8b8;
+    border-radius:0;
+  }
+  .key-ingredients-page .key-ingredients-existing-group .key-ingredient-card:last-child{
+    margin-bottom:0;
+    border-bottom:0;
+  }
+  .key-ingredients-page .key-ingredients-existing-group .key-ingredient-image{
+    width:calc(40% - 5px);
+    height:240px;
+    flex:0 0 calc(40% - 5px);
+    overflow:hidden;
+  }
+  .key-ingredients-page .key-ingredients-existing-group .key-ingredient-image img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
+  .key-ingredients-page .key-ingredients-existing-group .key-ingredient-copy{
+    width:calc(60% - 5px);
+    height:240px;
+    min-height:0;
+    flex:0 0 calc(60% - 5px);
+    justify-content:center;
+    padding:12px 10px;
+    border-radius:12px;
+    background:var(--neutral-cream);
+  }
+}
