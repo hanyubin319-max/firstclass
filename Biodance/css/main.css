@@ -5642,3 +5642,12 @@ body {
         font-size: 10px !important;
     }
 }
+
+
+/* Keep Woni's Pick badge corner radius identical in both mobile sections. */
+@media (max-width: 700px) {
+    .best-product-image .label-woni-pick,
+    .model-pick-grid .model-pick-image-frame .product-label.label-woni-pick {
+        border-radius: 6px !important;
+    }
+}
