@@ -1418,28 +1418,28 @@ html.is-wheel-animating {
 }
 
 
-/* Desktop page 5: restore Brand-04 to the same centered image motion as pages 2~4 */
+/* Desktop page 5: keep Brand-04 artwork in the lower area, separate from header navigation */
 @media (min-width: 701px) {
+  .brand-story-page-section.page-5 .brand-story-frame:has(.brand-story-content-image) {
+    position: relative;
+    overflow: hidden;
+  }
+
   .brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
-    top: 50% !important;
-    bottom: auto !important;
+    top: auto !important;
+    bottom: 24px !important;
     left: 50% !important;
     width: auto !important;
     height: auto !important;
-    max-width: 100% !important;
-    max-height: 100% !important;
+    max-width: 72% !important;
+    max-height: 30% !important;
     object-fit: contain;
-    transform: translate(-50%, -50%) !important;
-    z-index: 1;
+    transform: translateX(-50%) !important;
+    z-index: 1 !important;
   }
 
   .brand-story-page-section.page-5 .brand-story-content {
     z-index: 2;
-  }
-
-  /* Keep the page-5 artwork visible above the fixed header/mega-menu overlay */
-  .brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
-    z-index: 10001 !important;
   }
 
   .brand-story-motion-ready .brand-story-page-section.page-5.is-active .brand-story-content-image {
