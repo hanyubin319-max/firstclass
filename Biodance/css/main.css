@@ -1813,24 +1813,24 @@ body {
     }
 }
 
-/* Mobile: each category image and label move together as one group */
+/* Mobile: zigzag category layout; each image and label stay together */
 @media (max-width: 600px) {
     .category-section {
-        position: relative;
-        height: 760px;
-        min-height: 760px;
-        padding: 0;
+        min-height: 0;
+        height: auto;
+        padding: 24px 20px 40px;
     }
 
     .category-section .category-list {
-        position: static;
-        display: block;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
         width: 100%;
-        height: 100%;
+        height: auto;
+        gap: 36px;
     }
 
     .category-section .category-item {
-        position: absolute;
+        position: static;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -1841,29 +1841,25 @@ body {
         line-height: 22px;
     }
 
+    /* Review stays alone at the top; the rest alternate left and right */
     .category-section .category-item:nth-child(1) {
-        left: 55px;
-        top: 40px;
+        justify-self: center;
     }
 
     .category-section .category-item:nth-child(2) {
-        right: 20px;
-        top: 220px;
+        justify-self: end;
     }
 
     .category-section .category-item:nth-child(3) {
-        left: 20px;
-        top: 300px;
+        justify-self: start;
     }
 
     .category-section .category-item:nth-child(4) {
-        right: 40px;
-        top: 70px;
+        justify-self: end;
     }
 
     .category-section .category-item:nth-child(5) {
-        left: 20px;
-        top: 555px;
+        justify-self: start;
     }
 
     .category-section .category-item img {
