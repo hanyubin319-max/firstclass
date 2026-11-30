@@ -1790,9 +1790,9 @@ body {
 .category-section .category-item img {
     display: block;
     width: 165px;
-    height: 165px;
-    border-radius: 50%;
-    object-fit: cover;
+    height: auto;
+    border-radius: 0;
+    object-fit: contain;
 }
 
 @media (max-width: 1024px) {
@@ -1836,7 +1836,7 @@ body {
     .category-section .category-item img {
         width: min(100%, 155px);
         height: auto;
-        aspect-ratio: 1;
+        aspect-ratio: auto;
     }
 }
 
