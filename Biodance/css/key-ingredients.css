@@ -410,3 +410,13 @@
     font-size:clamp(12px,3.2vw,16px);
   }
 }
+
+
+/* 모바일 라인업 카드 세로 길이 고정 */
+@media(max-width:700px){
+  .key-ingredients-existing-group .key-ingredient-card{
+    height:250px;
+    min-height:250px;
+    aspect-ratio:auto;
+  }
+}
