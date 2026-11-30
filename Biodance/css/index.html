@@ -311,6 +311,18 @@
                 isRotating = true;
 
                 const nextIsAlternatePick = !isAlternatePick;
+                modelPickInfo.forEach(info => {
+                    info.style.transition = 'opacity 250ms ease';
+                    info.style.opacity = '0';
+                });
+                window.setTimeout(() => {
+                    modelPickInfo.forEach((info, index) => {
+                        info.querySelector('.model-pick-name').textContent = modelPickText[Number(nextIsAlternatePick)][index];
+                        info.querySelector('.model-pick-price').textContent = modelPickPrices[Number(nextIsAlternatePick)][index];
+                        info.style.opacity = '1';
+                    });
+                }, 250);
+
                 const nextSources = [
                     nextIsAlternatePick ? '../img/model-1.png' : '../img/model-2.png',
                     ...Array.from({ length: 4 }, (_, index) =>
@@ -372,10 +384,6 @@
 
                         modelPickImages.splice(0, modelPickImages.length, ...nextLayers);
                         isAlternatePick = nextIsAlternatePick;
-                        modelPickInfo.forEach((info, index) => {
-                            info.querySelector('.model-pick-name').textContent = modelPickText[Number(isAlternatePick)][index];
-                            info.querySelector('.model-pick-price').textContent = modelPickPrices[Number(isAlternatePick)][index];
-                        });
                         modelPickButton.setAttribute('aria-pressed', String(isAlternatePick));
                         isRotating = false;
                     }, fadeDuration + 50);
