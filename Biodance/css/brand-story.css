@@ -93,70 +93,57 @@ body,
 .brand-story-page-section.page-4,
 .brand-story-page-section.page-5 {
   display: flex;
-  flex-direction: row-reverse;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: stretch;
-  width: 100%;
-  box-sizing: border-box;
 }
 
 .brand-story-frame {
-  flex: 0 0 660px;
-  width: 660px;
-  max-width: 660px;
+  flex: 1 1 50%;
+  width: 50%;
   min-width: 0;
   height: 100%;
-  box-sizing: border-box;
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
 }
 
-/* 텍스트 배경 프레임은 660px 고정, 이미지는 남은 화면 너비 전체 사용 */
-.brand-story-frame:not([class*="image-brand-"]) {
-  flex: 0 0 660px;
-  width: 660px;
-  max-width: 660px;
-}
-
-.brand-story-frame[class*="image-brand-"] {
-  flex: 1 1 auto;
-  width: calc(100% - 660px);
-  max-width: none;
-  min-width: 0;
-}
-
 /* 지정된 페이지별 이미지 */
-.page-2 .image-brand-2 { background-image: url("../img/Brand-2.png"); }
+.page-2 .image-brand-2 { background-image: url("../img/Brand-2.png?v=20261126"); }
 .page-3 .image-brand-3 { background-image: url("../img/Brand-3.png"); }
 .page-4 .image-brand-4 { background-image: url("../img/Brand-4.png"); }
-.page-5 .image-brand-5 { background-image: url("../img/Brand-5.png"); }
+.page-5 .image-brand-5 { background-image: url("../img/Brand-5.png?v=20261126"); }
 
-/* 이미지 옆 단색 배경 프레임: 브랜드 핑크 변수 적용 */
+/* 이미지 옆 단색 배경 프레임: 민트 70% 투명도 */
 .page-2 .frame-right,
 .page-3 .frame-left,
 .page-4 .frame-right,
 .page-5 .frame-left {
-  background-color: var(--brand-pink);
+  background-color: rgba(90, 216, 204, 0.7);
 }
 
-/* 핑크 배경 프레임 안의 텍스트 색상 */
+/* 민트 배경 프레임 안의 텍스트는 모두 흰색 */
 .page-2 .brand-story-content,
-.page-4 .brand-story-content {
+.page-3 .brand-story-content,
+.page-4 .brand-story-content,
+.page-5 .brand-story-content {
   color: #FFFFFF;
 }
 
-.page-3 .brand-story-content,
-.page-5 .brand-story-content {
-  color: var(--teal-mint);
-}
-
-/* 모든 이미지 프레임과 배경 프레임의 네 모서리 직각 처리 */
+/* Brand-2~5: 모서리는 기본 0, 지정된 이미지 모서리만 120px */
 .brand-story-page-section.page-2 .brand-story-frame,
 .brand-story-page-section.page-3 .brand-story-frame,
 .brand-story-page-section.page-4 .brand-story-frame,
 .brand-story-page-section.page-5 .brand-story-frame {
-  border-radius: 0 !important;
+}
+
+.brand-story-page-section.page-2 .image-brand-2,
+.brand-story-page-section.page-4 .image-brand-4 {
+  border-bottom-right-radius: 120px;
+}
+
+.brand-story-page-section.page-3 .image-brand-3,
+.brand-story-page-section.page-5 .image-brand-5 {
+  border-bottom-left-radius: 120px;
 }
 
 /* Brand Story page 1 text content */
@@ -214,24 +201,6 @@ body,
 }
 
 @media (max-width: 700px) {
-  .brand-story-page-section.page-2 .brand-story-frame,
-  .brand-story-page-section.page-3 .brand-story-frame,
-  .brand-story-page-section.page-4 .brand-story-frame,
-  .brand-story-page-section.page-5 .brand-story-frame {
-    flex: 0 0 50%;
-    width: 50%;
-    max-width: 50%;
-  }
-
-  .brand-story-page-section.page-2 .brand-story-frame[class*="image-brand-"],
-  .brand-story-page-section.page-3 .brand-story-frame[class*="image-brand-"],
-  .brand-story-page-section.page-4 .brand-story-frame[class*="image-brand-"],
-  .brand-story-page-section.page-5 .brand-story-frame[class*="image-brand-"] {
-    flex: 0 0 50%;
-    width: 50%;
-    max-width: 50%;
-  }
-
   .brand-story-intro {
     top: 50%;
     left: 20px;
@@ -270,9 +239,7 @@ body,
   display: flex;
   flex-direction: column;
   gap: 0;
-  width: max-content;
-  max-width: none;
-  height: auto;
+  width: min(710px, calc(50% - 170px));
   transform: translateY(-50%);
   padding: 0;
   font-family: var(--font-primary, "Pretendard Variable", sans-serif);
@@ -281,71 +248,12 @@ body,
 
 .brand-story-content.content-right {
   right: 125px;
-  align-items: flex-end;
   text-align: right;
 }
 
 .brand-story-content.content-left {
   left: 125px;
-  align-items: flex-start;
   text-align: left;
-}
-
-.brand-story-frame:has(.brand-story-content-image) {
-  position: relative;
-  overflow: hidden;
-}
-
-.brand-story-content-image {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: auto;
-  height: auto;
-  max-width: none;
-  max-height: none;
-  display: block;
-  transform: translate(-50%, -50%);
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* Page 5: fix Brand-04 image position 27px from the bottom of its pink frame */
-.brand-story-page-section.page-5 .brand-story-frame:has(.brand-story-content-image) {
-  position: relative !important;
-  overflow: hidden !important;
-}
-
-.brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
-  position: absolute !important;
-  top: auto !important;
-  bottom: 27px !important;
-  left: 50% !important;
-  transform: translateX(-50%);
-  margin: 0 !important;
-}
-
-.brand-story-content-index {
-  display: block;
-  margin: 0 0 20px;
-  font: inherit;
-  text-align: inherit;
-}
-
-.brand-story-page-section.page-2 .brand-story-content.content-right,
-.brand-story-page-section.page-4 .brand-story-content.content-right {
-  right: auto;
-  left: 125px;
-  align-items: flex-start;
-  text-align: left;
-}
-
-.brand-story-page-section.page-3 .brand-story-content.content-left,
-.brand-story-page-section.page-5 .brand-story-content.content-left {
-  left: auto;
-  right: 125px;
-  align-items: flex-end;
-  text-align: right;
 }
 
 .brand-story-content-title,
@@ -356,10 +264,10 @@ body,
 }
 
 .brand-story-content-title {
-  margin: 0;
+  margin: 0 0 20px;
   font-size: 60px;
   font-weight: 600;
-  line-height: 100%;
+  line-height: 1;
   letter-spacing: -0.03em;
 }
 
@@ -367,7 +275,7 @@ body,
   margin: 0 0 20px;
   font-size: 40px;
   font-weight: 600;
-  line-height: 100%;
+  line-height: 1.5;
   letter-spacing: -0.03em;
 }
 
@@ -380,7 +288,6 @@ body,
 
 .brand-story-content-copy p {
   margin: 0;
-  white-space: nowrap;
   font-size: 20px;
   font-weight: 500;
   line-height: 1.5;
@@ -389,47 +296,30 @@ body,
 }
 
 @media (max-width: 700px) {
-  /* 모바일에서는 텍스트를 각 50% 패널 안에만 배치 */
   .brand-story-content {
-    width: auto;
-    max-width: calc(50% - 36px);
-    height: auto;
+    width: calc(50% - 48px);
   }
 
   .brand-story-content.content-right {
-    right: 12px;
+    right: 24px;
   }
 
   .brand-story-content.content-left {
-    left: 12px;
-  }
-
-  .brand-story-page-section.page-2 .brand-story-content.content-right,
-  .brand-story-page-section.page-4 .brand-story-content.content-right {
-    left: 12px;
-    right: auto;
-  }
-
-  .brand-story-page-section.page-3 .brand-story-content.content-left,
-  .brand-story-page-section.page-5 .brand-story-content.content-left {
-    right: 12px;
-    left: auto;
+    left: 24px;
   }
 
   .brand-story-content-title {
-    margin: 0 0 8px;
-    font-size: clamp(14px, 4vw, 18px);
-    line-height: 1.1;
+    margin: 0 0 20px;
+    font-size: clamp(28px, 7vw, 44px);
   }
 
   .brand-story-content-subtitle {
-    margin: 0 0 8px;
-    font-size: clamp(9px, 2.5vw, 12px);
-    line-height: 1.3;
+    margin: 0 0 20px;
+    font-size: clamp(18px, 4.5vw, 28px);
   }
 
   .brand-story-content-copy p {
-    font-size: clamp(4px, 1.2vw, 6px);
+    font-size: 14px;
     line-height: 1.5;
   }
 }
@@ -648,7 +538,7 @@ body,
   flex-direction: column;
   align-items: flex-end;
   justify-content: flex-start;
-  gap: 28px;
+  gap: 12px;
   width: max-content;
   margin: 0;
   text-align: right;
@@ -668,9 +558,7 @@ body,
 }
 
 #wrap > .biodance-footer .biodance-footer-nav-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
+  display: contents;
   width: max-content;
   margin: 0;
 }
@@ -748,9 +636,7 @@ body,
   }
 
   #wrap > .biodance-footer .biodance-footer-nav-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+    display: contents;
     flex: none;
     min-width: 0;
     width: auto;
@@ -842,501 +728,7 @@ body,
 }
 
 
-/* Brand-01~04 개별 이미지 요소만 텍스트와 같은 모션으로 등장: 프레임은 이동하지 않음 */
-.brand-story-motion-ready .brand-story-page-section.page-2 .brand-story-content-image,
-.brand-story-motion-ready .brand-story-page-section.page-3 .brand-story-content-image,
-.brand-story-motion-ready .brand-story-page-section.page-4 .brand-story-content-image,
-.brand-story-motion-ready .brand-story-page-section.page-5 .brand-story-content-image {
-  opacity: 0;
-  will-change: opacity, transform;
-}
-
-.brand-story-motion-ready .brand-story-page-section.page-2.is-active .brand-story-content-image,
-.brand-story-motion-ready .brand-story-page-section.page-3.is-active .brand-story-content-image,
-.brand-story-motion-ready .brand-story-page-section.page-4.is-active .brand-story-content-image {
-  opacity: 1;
-  animation: brandStoryImageEnter 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 0.30s;
-}
-
-.brand-story-motion-ready .brand-story-page-section.page-5.is-active .brand-story-content-image {
-  opacity: 1;
-  animation: brandStoryImageEnterBottom 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 0.30s;
-}
-
-@keyframes brandStoryImageEnter {
-  from { opacity: 0; transform: translate(-50%, -50%) translate3d(0, 42px, 0); }
-  to { opacity: 1; transform: translate(-50%, -50%) translate3d(0, 0, 0); }
-}
-
-@keyframes brandStoryImageEnterBottom {
-  from { opacity: 0; transform: translateX(-50%) translateY(42px); }
-  to { opacity: 1; transform: translateX(-50%) translateY(0); }
-}
-
 /* JS가 프레임 단위로 이동하는 동안 브라우저의 스냅 개입을 잠시 중지 */
 html.is-wheel-animating {
   scroll-snap-type: none !important;
-}
-
-/* Confidence copy: keep every line inside the white content area on tablet widths */
-@media (min-width: 701px) and (max-width: 1100px) {
-  .brand-story-page-section.page-5 .brand-story-content.content-left {
-    left: 17.2%;
-    right: 2.5%;
-    width: auto;
-    max-width: none;
-    box-sizing: border-box;
-    text-align: center;
-  }
-
-  .brand-story-page-section.page-5 .brand-story-content-copy,
-  .brand-story-page-section.page-5 .brand-story-content-copy p {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-
-  .brand-story-page-section.page-5 .brand-story-content-copy p {
-    white-space: normal;
-    overflow-wrap: break-word;
-    word-break: keep-all;
-    font-size: clamp(14px, 2vw, 20px);
-    line-height: 1.5;
-    text-align: center;
-  }
-}
-
-/* 브랜드 스토리 2~5번 박스 제목 행간 */
-.brand-story-page-section.page-2 .brand-story-content-title,
-.brand-story-page-section.page-3 .brand-story-content-title,
-.brand-story-page-section.page-4 .brand-story-content-title,
-.brand-story-page-section.page-5 .brand-story-content-title {
-  line-height: 120%;
-}
-
-
-/* Responsive layout: Brand Story */
-@media (min-width: 701px) and (max-width: 1200px) {
-  .brand-story-intro {
-    left: 6vw;
-    width: 88vw;
-  }
-
-  .brand-story-intro-title { font-size: clamp(38px, 5vw, 60px); }
-  .brand-story-intro-subtitle { font-size: clamp(30px, 4vw, 48px); }
-  .brand-story-intro-copy p { font-size: clamp(15px, 1.7vw, 20px); }
-
-  .brand-story-page-section.page-2,
-  .brand-story-page-section.page-3,
-  .brand-story-page-section.page-4,
-  .brand-story-page-section.page-5 {
-    min-height: 620px;
-  }
-
-  .brand-story-page-section.page-2 .brand-story-frame,
-  .brand-story-page-section.page-3 .brand-story-frame,
-  .brand-story-page-section.page-4 .brand-story-frame,
-  .brand-story-page-section.page-5 .brand-story-frame {
-    flex-basis: 50%;
-    width: 50%;
-    max-width: 50%;
-  }
-
-  .brand-story-content,
-  .brand-story-page-section.page-2 .brand-story-content.content-right,
-  .brand-story-page-section.page-4 .brand-story-content.content-right {
-    left: 5%;
-    right: auto;
-    width: 40%;
-    max-width: 40%;
-  }
-
-  .brand-story-page-section.page-3 .brand-story-content.content-left,
-  .brand-story-page-section.page-5 .brand-story-content.content-left {
-    left: auto;
-    right: 5%;
-    width: 40%;
-    max-width: 40%;
-  }
-
-  .brand-story-content-title { font-size: clamp(34px, 5vw, 56px); }
-  .brand-story-content-subtitle { font-size: clamp(22px, 3.2vw, 36px); }
-  .brand-story-content-copy p {
-    white-space: normal;
-    font-size: clamp(14px, 1.55vw, 18px);
-    overflow-wrap: break-word;
-  }
-
-  .brand-story-content-image {
-    max-width: 92%;
-    max-height: 92%;
-    object-fit: contain;
-  }
-
-  .brand-story-page6-copy p { font-size: clamp(34px, 5vw, 56px); }
-  .brand-story-page7-content { padding: 0 5vw; }
-  .brand-story-page7-content h2 { font-size: clamp(38px, 5vw, 56px); }
-  .brand-story-page7-copy p { font-size: clamp(15px, 1.7vw, 19px); }
-
-  .brand-story-page8-content {
-    left: 6vw;
-    width: 88vw;
-  }
-  .brand-story-page8-content h2 { font-size: clamp(38px, 5vw, 56px); }
-  .brand-story-page8-image { width: min(510px, 55vw); height: auto; }
-}
-
-@media (max-width: 700px) {
-  .brand-story-page-section {
-    height: 100svh;
-    min-height: 620px;
-  }
-
-  .brand-story-page-section.page-1 {
-    min-height: 680px;
-  }
-
-  .brand-story-intro {
-    left: 20px;
-    width: calc(100% - 40px);
-  }
-  .brand-story-intro-title {
-    font-size: clamp(30px, 8vw, 42px);
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-  }
-  .brand-story-intro-subtitle {
-    font-size: clamp(22px, 6vw, 30px);
-    line-height: 1.3;
-  }
-  .brand-story-intro-copy { gap: 16px; }
-  .brand-story-intro-copy p {
-    font-size: clamp(13px, 3.5vw, 15px);
-    line-height: 1.7;
-    word-break: keep-all;
-  }
-
-  /* 2~5번: 이미지 위, 컬러 텍스트 패널 아래로 배치 */
-  .brand-story-page-section.page-2,
-  .brand-story-page-section.page-3,
-  .brand-story-page-section.page-4,
-  .brand-story-page-section.page-5 {
-    display: block;
-    height: 100svh;
-    min-height: 680px;
-  }
-
-  .brand-story-page-section.page-2 .brand-story-frame[class*="image-brand-"],
-  .brand-story-page-section.page-3 .brand-story-frame[class*="image-brand-"],
-  .brand-story-page-section.page-4 .brand-story-frame[class*="image-brand-"],
-  .brand-story-page-section.page-5 .brand-story-frame[class*="image-brand-"] {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    max-width: none;
-    height: 42%;
-    min-height: 0;
-  }
-
-  .brand-story-page-section.page-2 .brand-story-frame:not([class*="image-brand-"]),
-  .brand-story-page-section.page-3 .brand-story-frame:not([class*="image-brand-"]),
-  .brand-story-page-section.page-4 .brand-story-frame:not([class*="image-brand-"]),
-  .brand-story-page-section.page-5 .brand-story-frame:not([class*="image-brand-"]) {
-    position: absolute;
-    top: 42%;
-    left: 0;
-    width: 100%;
-    max-width: none;
-    height: 58%;
-    min-height: 0;
-  }
-
-  .brand-story-page-section.page-2 .brand-story-frame .brand-story-content-image,
-  .brand-story-page-section.page-3 .brand-story-frame .brand-story-content-image,
-  .brand-story-page-section.page-4 .brand-story-frame .brand-story-content-image,
-  .brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
-    top: 50% !important;
-    bottom: auto !important;
-    left: 50% !important;
-    width: 100%;
-    height: 100%;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    transform: translate(-50%, -50%) !important;
-  }
-
-  .brand-story-content,
-  .brand-story-content.content-left,
-  .brand-story-content.content-right,
-  .brand-story-page-section.page-2 .brand-story-content.content-right,
-  .brand-story-page-section.page-3 .brand-story-content.content-left,
-  .brand-story-page-section.page-4 .brand-story-content.content-right,
-  .brand-story-page-section.page-5 .brand-story-content.content-left {
-    top: 42%;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    max-width: none;
-    height: 58%;
-    box-sizing: border-box;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 28px 24px;
-    transform: none;
-    text-align: left;
-  }
-
-  .brand-story-content-title {
-    margin: 0 0 10px;
-    font-size: clamp(32px, 9vw, 44px);
-    line-height: 1.2;
-  }
-  .brand-story-content-subtitle {
-    margin: 0 0 14px;
-    font-size: clamp(19px, 5vw, 24px);
-    line-height: 1.3;
-  }
-  .brand-story-content-copy {
-    width: 100%;
-  }
-  .brand-story-content-copy p {
-    width: 100%;
-    white-space: normal;
-    font-size: clamp(13px, 3.6vw, 16px);
-    line-height: 1.65;
-    word-break: keep-all;
-    overflow-wrap: break-word;
-  }
-  .brand-story-content-copy br { display: none; }
-
-  .brand-story-page6-copy { gap: 16px; padding: 0 20px; }
-  .brand-story-page6-copy p {
-    font-size: clamp(25px, 7vw, 38px);
-    line-height: 1.2;
-  }
-
-  .brand-story-page7-content {
-    padding: 0 22px;
-    gap: 18px;
-  }
-  .brand-story-page7-content h2 {
-    font-size: clamp(30px, 8vw, 42px);
-    line-height: 1.2;
-  }
-  .brand-story-page7-copy { gap: 14px; }
-  .brand-story-page7-copy p {
-    font-size: clamp(12px, 3.4vw, 15px);
-    line-height: 1.65;
-    word-break: keep-all;
-  }
-  .brand-story-page7-copy br { display: none; }
-
-  .brand-story-page8-content {
-    top: 58%;
-    left: 20px;
-    width: calc(100% - 40px);
-  }
-  .brand-story-page8-content h2 {
-    font-size: clamp(28px, 7.5vw, 40px);
-    line-height: 1.25;
-  }
-  .brand-story-page8-note {
-    font-size: 10px;
-    line-height: 1.4;
-  }
-  .brand-story-page8-image {
-    width: min(100%, 390px);
-    height: auto;
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 380px) {
-  .brand-story-content,
-  .brand-story-content.content-left,
-  .brand-story-content.content-right,
-  .brand-story-page-section.page-2 .brand-story-content.content-right,
-  .brand-story-page-section.page-3 .brand-story-content.content-left,
-  .brand-story-page-section.page-4 .brand-story-content.content-right,
-  .brand-story-page-section.page-5 .brand-story-content.content-left {
-    padding: 20px 18px;
-  }
-  .brand-story-content-title { font-size: 30px; }
-  .brand-story-content-subtitle { font-size: 18px; }
-}
-
-
-/* 2~5번 페이지: Brand-01~04 이미지와 텍스트가 각 패널 경계를 넘지 않도록 고정 */
-@media (min-width: 701px) {
-  .brand-story-page-section.page-2 .brand-story-frame,
-  .brand-story-page-section.page-3 .brand-story-frame,
-  .brand-story-page-section.page-4 .brand-story-frame,
-  .brand-story-page-section.page-5 .brand-story-frame {
-    overflow: hidden;
-  }
-
-  .brand-story-page-section.page-2 .brand-story-frame .brand-story-content-image,
-  .brand-story-page-section.page-3 .brand-story-frame .brand-story-content-image,
-  .brand-story-page-section.page-4 .brand-story-frame .brand-story-content-image,
-  .brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-}
-
-@media (min-width: 701px) and (max-width: 1200px) {
-  .brand-story-page-section.page-2 .brand-story-content,
-  .brand-story-page-section.page-3 .brand-story-content,
-  .brand-story-page-section.page-4 .brand-story-content,
-  .brand-story-page-section.page-5 .brand-story-content {
-    top: 50%;
-    width: 39%;
-    max-width: 39%;
-    box-sizing: border-box;
-  }
-
-  .brand-story-page-section.page-2 .brand-story-content.content-right,
-  .brand-story-page-section.page-4 .brand-story-content.content-right {
-    left: 5%;
-    right: auto;
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .brand-story-page-section.page-3 .brand-story-content.content-left,
-  .brand-story-page-section.page-5 .brand-story-content.content-left {
-    left: auto;
-    right: 5%;
-    align-items: flex-end;
-    text-align: right;
-  }
-
-  .brand-story-content-title {
-    max-width: 100%;
-    font-size: clamp(28px, 4.2vw, 48px);
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-  }
-
-  .brand-story-content-subtitle {
-    max-width: 100%;
-    font-size: clamp(17px, 2.5vw, 28px);
-    line-height: 1.3;
-    overflow-wrap: anywhere;
-  }
-
-  .brand-story-content-copy,
-  .brand-story-content-copy p {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-
-  .brand-story-content-copy p {
-    white-space: normal;
-    font-size: clamp(12px, 1.45vw, 17px);
-    line-height: 1.55;
-    overflow-wrap: anywhere;
-    word-break: keep-all;
-  }
-}
-
-@media (max-width: 700px) {
-  .brand-story-page-section.page-2,
-  .brand-story-page-section.page-3,
-  .brand-story-page-section.page-4,
-  .brand-story-page-section.page-5 {
-    min-height: 760px;
-  }
-
-  .brand-story-page-section.page-2 .brand-story-frame:not([class*="image-brand-"]),
-  .brand-story-page-section.page-3 .brand-story-frame:not([class*="image-brand-"]),
-  .brand-story-page-section.page-4 .brand-story-frame:not([class*="image-brand-"]),
-  .brand-story-page-section.page-5 .brand-story-frame:not([class*="image-brand-"]) {
-    overflow: hidden;
-  }
-
-  /* Brand-01~04는 원본 비율을 유지하며 핑크 패널 안에 전부 표시 */
-  .brand-story-page-section.page-2 .brand-story-frame .brand-story-content-image,
-  .brand-story-page-section.page-3 .brand-story-frame .brand-story-content-image,
-  .brand-story-page-section.page-4 .brand-story-frame .brand-story-content-image,
-  .brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-
-  .brand-story-page-section.page-2 .brand-story-content,
-  .brand-story-page-section.page-3 .brand-story-content,
-  .brand-story-page-section.page-4 .brand-story-content,
-  .brand-story-page-section.page-5 .brand-story-content {
-    top: 42%;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    max-width: 100%;
-    height: 58%;
-    max-height: 58%;
-    overflow: hidden;
-    padding: clamp(18px, 5vw, 26px);
-    box-sizing: border-box;
-    justify-content: center;
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .brand-story-content-title {
-    width: 100%;
-    max-width: 100%;
-    font-size: clamp(27px, 7.5vw, 40px);
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-  }
-
-  .brand-story-content-subtitle {
-    width: 100%;
-    max-width: 100%;
-    font-size: clamp(17px, 4.7vw, 23px);
-    line-height: 1.3;
-    overflow-wrap: anywhere;
-  }
-
-  .brand-story-content-copy,
-  .brand-story-content-copy p {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-
-  .brand-story-content-copy p {
-    white-space: normal;
-    font-size: clamp(12px, 3.4vw, 15px);
-    line-height: 1.55;
-    overflow-wrap: anywhere;
-    word-break: keep-all;
-  }
-}
-
-@media (max-width: 380px) {
-  .brand-story-page-section.page-2 .brand-story-content,
-  .brand-story-page-section.page-3 .brand-story-content,
-  .brand-story-page-section.page-4 .brand-story-content,
-  .brand-story-page-section.page-5 .brand-story-content {
-    padding: 16px;
-  }
-
-  .brand-story-content-title { font-size: 26px; }
-  .brand-story-content-subtitle { font-size: 16px; }
-  .brand-story-content-copy p { font-size: 12px; }
 }
