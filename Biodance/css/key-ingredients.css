@@ -284,3 +284,9 @@
 @media(min-width:701px){
   .key-lineup-copy-4{left:auto;right:40px}
 }
+
+
+/* PC: 4번 라인업 텍스트 왼쪽으로 10px 이동 */
+@media(min-width:701px){
+  .key-lineup-copy-4{right:50px}
+}
