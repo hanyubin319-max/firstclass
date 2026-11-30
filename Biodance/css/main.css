@@ -4837,7 +4837,7 @@ body {
 /* Final mobile badge rules: one source of truth */
 @media (max-width: 700px) {
     .best-product-image .product-label {
-        border-radius: 6px !important;
+        border-radius: 4px !important;
     }
 
     .best-product-image .label-woni-pick {
@@ -5638,7 +5638,7 @@ body {
         height: 18px !important;
         padding: 0 2cqi !important;
         box-sizing: border-box;
-        border-radius: 6px !important;
+        border-radius: 4px !important;
         font-size: 10px !important;
     }
 }
@@ -5648,6 +5648,6 @@ body {
 @media (max-width: 700px) {
     .best-product-image .label-woni-pick,
     .model-pick-grid .model-pick-image-frame .product-label.label-woni-pick {
-        border-radius: 6px !important;
+        border-radius: 4px !important;
     }
 }
