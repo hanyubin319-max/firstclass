@@ -1836,7 +1836,7 @@ body {
         display: flex;
         flex-direction: column;
         align-items: center;
-        width: 130px;
+        width: max-content;
         flex-basis: auto;
         gap: 16px;
         font-size: 16px;
@@ -1865,7 +1865,9 @@ body {
     }
 
     .category-section .category-item img {
-        width: min(100%, 130px);
+        display: block;
+        width: auto;
+        max-width: none;
         height: auto;
         aspect-ratio: auto;
     }
