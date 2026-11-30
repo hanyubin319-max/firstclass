@@ -296,6 +296,10 @@
                     '[15매입] 리얼 딥 마스크 버라이어...',
                 ],
             ];
+            const modelPickPrices = [
+                ['71,000', '32,000', '72,000', '19,000'],
+                ['80,000', '75,000', '46,000', '75,000'],
+            ];
             let isRotating = false;
             const modelPickImages = [modelPickImage, ...modelPickProductImages];
             const fadeDuration = 500;
@@ -370,6 +374,7 @@
                         isAlternatePick = nextIsAlternatePick;
                         modelPickInfo.forEach((info, index) => {
                             info.querySelector('.model-pick-name').textContent = modelPickText[Number(isAlternatePick)][index];
+                            info.querySelector('.model-pick-price').textContent = modelPickPrices[Number(isAlternatePick)][index];
                         });
                         modelPickButton.setAttribute('aria-pressed', String(isAlternatePick));
                         isRotating = false;
