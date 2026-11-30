@@ -1850,6 +1850,7 @@ body {
 
     .category-section .category-item:nth-child(2) {
         justify-self: end;
+        transform: translateX(-20px);
     }
 
     .category-section .category-item:nth-child(3) {
@@ -1866,7 +1867,7 @@ body {
 
     /* Pull each following category 10px closer to the previous one */
     .category-section .category-item:nth-child(n + 2) {
-        margin-top: -10px;
+        margin-top: -20px;
     }
 
     .category-section .category-item img {
