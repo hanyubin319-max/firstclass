@@ -5583,7 +5583,7 @@ body {
 
     .instagram-image-row > .instagram-image-group > .instagram-image-stack {
         width: calc(33% - var(--instagram-mobile-gap));
-        gap: var(--instagram-mobile-gap);
+        gap: 0;
     }
 }
 
