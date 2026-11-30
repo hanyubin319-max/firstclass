@@ -1,5 +1,5 @@
 /* Biodance Key Ingredients page */
-.key-ingredients-page{width:calc(100% - 120px);max-width:none;margin:0 auto;color:var(--neutral-charcoal);background:var(--neutral-white);font-family:var(--font-primary)}
+.key-ingredients-page{width:1090px;max-width:calc(100% - 120px);margin:0 auto;color:var(--neutral-charcoal);background:var(--neutral-white);font-family:var(--font-primary)}
 .key-ingredients-page *{box-sizing:border-box}
 .key-ingredients-intro{display:flex;width:100%;justify-content:center;margin-top:150px;padding:0 20px}
 .key-ingredients-intro h1{margin:0;color:var(--neutral-charcoal);font-size:48px;font-weight:500;line-height:1.2;text-align:center}
@@ -123,7 +123,7 @@
 .key-lineup-copy .key-ingredient-note{margin:0 0 15px;font-size:14px}
 .key-lineup-copy .key-ingredient-category{color:var(--neutral-gray)}
 @media(max-width:700px){
- .key-ingredients-page{width:calc(100% - 32px);max-width:none}
+ .key-ingredients-page{width:1090px;max-width:calc(100% - 32px)}
  .key-lineup-copy-1{top:10%;left:4%}
  .key-lineup-copy-2{right:6%;bottom:6%}
  .key-lineup-copy-3{left:8%;bottom:6%}
