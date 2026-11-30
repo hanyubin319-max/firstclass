@@ -1820,6 +1820,7 @@ body {
         height: auto;
         padding: 0 60px;
         padding-left: 40px;
+        padding-bottom: 14px;
     }
 
     .category-section .category-list {
