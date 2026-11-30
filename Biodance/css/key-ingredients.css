@@ -175,3 +175,59 @@
 /* 4·5번 박스 텍스트 위치 미세 조정 */
 .key-lineup-copy-4{top:130px}
 .key-lineup-copy-5{left:120px}
+
+
+/* 기존 카드형 라인업은 모바일에서만 표시 */
+.key-ingredients-existing-group{display:none}
+@media(max-width:700px){
+  .key-ingredients-existing-group{display:block;width:100%}
+  .key-ingredients-existing-group .key-ingredients-list{
+    display:flex;
+    width:100%;
+    max-width:100%;
+    gap:24px;
+    margin:36px auto 56px;
+  }
+  .key-ingredients-existing-group .key-ingredient-card{
+    display:flex;
+    flex-direction:row;
+    width:100%;
+    min-height:0;
+    height:auto;
+    aspect-ratio:2.35 / 1;
+    border-radius:18px;
+    border-width:1px;
+  }
+  .key-ingredients-existing-group .key-ingredient-image{
+    width:44%;
+    height:100%;
+    flex:0 0 44%;
+    aspect-ratio:auto;
+  }
+  .key-ingredients-existing-group .key-ingredient-copy{
+    width:56%;
+    height:auto;
+    min-height:0;
+    flex:1 1 56%;
+    justify-content:center;
+    padding:12px 10px;
+  }
+  .key-ingredients-existing-group .key-ingredient-title{
+    margin-bottom:8px;
+    font-size:clamp(12px,3.2vw,18px);
+  }
+  .key-ingredients-existing-group .key-ingredient-description{
+    margin-bottom:7px;
+    font-size:clamp(8px,2vw,11px);
+    line-height:1.45;
+  }
+  .key-ingredients-existing-group .key-ingredient-note{
+    font-size:7px;
+    margin-bottom:5px;
+  }
+  .key-ingredients-existing-group .key-ingredient-category{
+    padding:0 5px;
+    font-size:7px;
+  }
+  .key-ingredients-new-lineup{display:none}
+}
