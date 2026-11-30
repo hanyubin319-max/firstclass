@@ -1818,7 +1818,7 @@ body {
     .category-section {
         min-height: 0;
         height: auto;
-        padding: 0 80px;
+        padding: 0 60px;
     }
 
     .category-section .category-list {
@@ -1849,8 +1849,9 @@ body {
     }
 
     .category-section .category-item:nth-child(2) {
-        justify-self: end;
-        transform: translateX(-20px);
+        justify-self: start;
+        margin-left: 50px;
+        transform: none;
     }
 
     .category-section .category-item:nth-child(3) {
@@ -1867,7 +1868,7 @@ body {
 
     /* Pull each following category 10px closer to the previous one */
     .category-section .category-item:nth-child(n + 2) {
-        margin-top: -20px;
+        margin-top: -30px;
     }
 
     .category-section .category-item img {
