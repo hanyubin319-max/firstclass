@@ -5567,6 +5567,33 @@ body {
 }
 
 
+
+
+
+/* Responsive spacing for the homepage Instagram tiles on mobile. */
+@media (max-width: 700px) {
+    .instagram-image-row {
+        --instagram-mobile-gap: clamp(4px, 1.2vw, 9px);
+        gap: var(--instagram-mobile-gap);
+    }
+
+    .instagram-image-row > .instagram-image-group {
+        width: calc(50% - (var(--instagram-mobile-gap) / 2));
+        flex: 0 0 calc(50% - (var(--instagram-mobile-gap) / 2));
+        gap: var(--instagram-mobile-gap);
+    }
+
+    .instagram-image-row > .instagram-image-group > a {
+        flex-basis: 67%;
+        width: 67%;
+    }
+
+    .instagram-image-row > .instagram-image-group > .instagram-image-stack {
+        width: calc(33% - var(--instagram-mobile-gap));
+        gap: var(--instagram-mobile-gap);
+    }
+}
+
 /* Mobile: keep the first category image above its label and inset the whole item 20px. */
 @media (max-width: 600px) {
     .category-section .category-item:nth-child(1) {
