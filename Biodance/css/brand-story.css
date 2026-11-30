@@ -1437,6 +1437,11 @@ html.is-wheel-animating {
     z-index: 2;
   }
 
+  /* Keep the page-5 artwork visible above the fixed header/mega-menu overlay */
+  .brand-story-page-section.page-5 .brand-story-frame .brand-story-content-image {
+    z-index: 10001 !important;
+  }
+
   .brand-story-motion-ready .brand-story-page-section.page-5.is-active .brand-story-content-image {
     animation-name: brandStoryImageEnter;
   }
