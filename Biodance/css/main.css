@@ -5649,3 +5649,66 @@ body {
         border-radius: 4px !important;
     }
 }
+
+
+/* Mobile category section: responsive spacing controls for the zigzag category items.
+   Adjust these clamp() values to tune spacing across phone widths. */
+@media (max-width: 600px) {
+    .category-section {
+        --category-mobile-side-space: clamp(16px, 6vw, 50px);
+        --category-item-gap: clamp(10px, 2.5vw, 16px);
+        --category-item-2-offset: clamp(-40px, -7vw, -20px);
+        --category-item-3-offset: clamp(-60px, -10vw, -30px);
+        --category-item-4-offset: clamp(-70px, -12vw, -35px);
+        --category-item-5-offset: clamp(-80px, -14vw, -40px);
+        --category-item-3-shift: clamp(-10px, -2vw, -4px);
+        --category-item-4-shift: clamp(-20px, -4vw, -8px);
+        --category-item-5-shift: clamp(-30px, -6vw, -12px);
+        padding-right: var(--category-mobile-side-space) !important;
+        padding-left: var(--category-mobile-side-space) !important;
+    }
+
+    .category-section .category-list {
+        row-gap: 0 !important;
+    }
+
+    .category-section .category-item {
+        gap: var(--category-item-gap) !important;
+    }
+
+    .category-section .category-item:nth-child(2) {
+        margin-top: var(--category-item-2-offset) !important;
+    }
+
+    .category-section .category-item:nth-child(3) {
+        margin-top: var(--category-item-3-offset) !important;
+        top: var(--category-item-3-shift) !important;
+    }
+
+    .category-section .category-item:nth-child(4) {
+        margin-top: var(--category-item-4-offset) !important;
+        top: var(--category-item-4-shift) !important;
+    }
+
+    .category-section .category-item:nth-child(5) {
+        margin-top: var(--category-item-5-offset) !important;
+        top: var(--category-item-5-shift) !important;
+    }
+}
+
+/* Mobile footer: center both the text frames and the text content itself. */
+@media (max-width: 700px) {
+    .biodance-footer .biodance-footer-text-frame,
+    .biodance-footer .biodance-footer-text-frame p,
+    .biodance-footer .biodance-footer-text-frame span,
+    .biodance-footer .biodance-footer-text-frame a {
+        text-align: center !important;
+    }
+
+    .biodance-footer .biodance-footer-customer-frame,
+    .biodance-footer .biodance-footer-info-frame,
+    .biodance-footer .biodance-footer-copyright {
+        align-self: center !important;
+        text-align: center !important;
+    }
+}
