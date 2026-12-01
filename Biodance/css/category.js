@@ -291,9 +291,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('#tab-concern').setAttribute('aria-expanded', String(!concernSubcategories.hidden));
     document.querySelector('#tab-skin').setAttribute('aria-expanded', String(!skinSubcategories.hidden));
     subTabs.forEach(item => item.classList.remove('is-active'));
-    setFilter.value = 'all';
-    const setFilterTrigger = setFilter.closest('.custom-select')?.querySelector('.custom-select-trigger');
-    if (setFilterTrigger) setFilterTrigger.textContent = '전체';
     renderProducts();
   }
 
