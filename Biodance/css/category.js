@@ -174,6 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentPage = 1;
 
   function matchesCategory(card) {
+    if (setFilter.value !== 'all' && card.dataset.productType !== setFilter.value) return false;
     if (activeTitle === '전체상품') return true;
     if (activeTitle === 'Promotion' && activeSubcategory === "Woni's Pick") {
       return Boolean(card.querySelector('.product-label.label-woni-pick'));
@@ -237,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
     empty.hidden = filteredCards.length !== 0;
     grid.hidden = filteredCards.length === 0;
     categoryTitle.textContent = activeTitle;
-    setFilterWrap.hidden = activeTitle !== '단품/세트';
+    setFilterWrap.hidden = false;
 
     pagination.hidden = filteredCards.length === 0;
     if (filteredCards.length > 0) {
@@ -290,7 +291,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('#tab-concern').setAttribute('aria-expanded', String(!concernSubcategories.hidden));
     document.querySelector('#tab-skin').setAttribute('aria-expanded', String(!skinSubcategories.hidden));
     subTabs.forEach(item => item.classList.remove('is-active'));
-    setFilter.value = activeTitle === '단품/세트' ? 'all' : 'single';
+    setFilter.value = 'all';
+    const setFilterTrigger = setFilter.closest('.custom-select')?.querySelector('.custom-select-trigger');
+    if (setFilterTrigger) setFilterTrigger.textContent = '전체';
     renderProducts();
   }
 
