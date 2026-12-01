@@ -9,12 +9,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;padding:0}html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
-.slide-image{display:block;width:100vw;height:100vh;height:100svh;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always}
-.image-wrap{position:relative;width:100vw;height:100vh;height:100svh;overflow:hidden;container-type:inline-size;scroll-snap-align:start;scroll-snap-stop:always}
+html,body{width:100%;height:100%;margin:0;padding:0}
+.slide-image{display:block;width:100vw;height:100vh;height:100svh;object-fit:cover}
+.image-wrap{position:relative;width:100vw;height:100vh;height:100svh;overflow:hidden;container-type:inline-size}
+@media (min-width:768px){
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+.slide-image,.image-wrap{scroll-snap-align:start;scroll-snap-stop:normal}
+}
 .image-wrap img{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:767px){
 html,body{width:auto;height:auto}
+html{scroll-snap-type:none;scroll-behavior:auto}
 .slide-image{width:100%;height:auto;object-fit:initial}
 .image-wrap{width:100%;height:auto;overflow:visible}
 .image-wrap img{width:100%;height:auto;object-fit:initial}
