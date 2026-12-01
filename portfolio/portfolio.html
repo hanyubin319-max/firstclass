@@ -55,7 +55,9 @@
     .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
     .project-card { overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: transform .25s ease, box-shadow .25s ease; }
     .project-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(30,35,28,.07); }
-    .project-visual { min-height: 270px; display: grid; place-items: center; padding: 28px; background: var(--accent-soft); }
+    .project-visual { height: 330px; display: grid; place-items: center; overflow: hidden; padding: 0; background: var(--accent-soft); }
+    .project-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .project-visual.contain img { object-fit: contain; }
     .project-visual.pink { background: #f7e5e9; }
     .project-visual.mint { background: #e4f0e9; }
     .visual-label { max-width: 330px; text-align: center; color: #5c6d60; }
@@ -91,7 +93,7 @@
       .section-head { display: block; }
       .section-note { margin-top: 12px; }
       .project-grid { grid-template-columns: 1fr; gap: 14px; }
-      .project-visual { min-height: 230px; }
+      .project-visual { height: 260px; }
       .about-layout { grid-template-columns: 1fr; gap: 25px; }
       .profile-placeholder { min-height: 220px; }
       .skill-grid { grid-template-columns: 1fr; }
@@ -135,39 +137,39 @@
       </div>
       <div class="project-grid">
         <article class="project-card">
-          <div class="project-visual pink"><div class="visual-label"><strong>Biodance</strong><span>WEBSITE REDESIGN</span></div></div>
+          <div class="project-visual pink"><img src="../Biodance/img/Hero-1.png" alt="바이오던스 웹사이트 메인 비주얼" loading="lazy"></div>
           <div class="project-info">
             <div class="project-meta">01 · WEB DESIGN / UI·UX</div>
             <h3>바이오던스 웹사이트 리디자인</h3>
             <p>브랜드 인상과 상품 탐색 흐름을 고려해 메인 화면과 주요 UI를 재구성한 프로젝트입니다.</p>
-            <a class="project-link" href="#" aria-label="바이오던스 프로젝트 링크를 추가하세요">프로젝트 링크 추가하기 ↗</a>
+            <a class="project-link" href="../Biodance/css/index.html">웹사이트 확인하기 ↗</a>
           </div>
         </article>
         <article class="project-card">
-          <div class="project-visual"><div class="visual-label"><strong>DETAIL PAGE</strong><span>PRODUCT PAGE REDESIGN</span></div></div>
+          <div class="project-visual contain"><img src="../Banilaco/img/Banilaco-01.png" alt="바닐라코 시카 판테놀 마스크 상세페이지 첫 화면" loading="lazy"></div>
           <div class="project-info">
             <div class="project-meta">02 · CONTENT DESIGN</div>
             <h3>제품 상세페이지 리디자인</h3>
             <p>제품 특징과 사용 정보를 전달하는 콘텐츠 순서, 카피, 이미지 구성을 개선한 작업입니다.</p>
-            <a class="project-link" href="#" aria-label="상세페이지 프로젝트 링크를 추가하세요">프로젝트 링크 추가하기 ↗</a>
+            <a class="project-link" href="../Banilaco/detail.html">상세페이지 확인하기 ↗</a>
           </div>
         </article>
         <article class="project-card">
-          <div class="project-visual mint"><div class="visual-label"><strong>Cica Panthenol</strong><span>DETAIL PAGE DESIGN</span></div></div>
+          <div class="project-visual contain"><img src="../Biodance/img/cica-panthenol-detail.webp" alt="시카 판테놀 상세페이지 디자인" loading="lazy"></div>
           <div class="project-info">
             <div class="project-meta">03 · PRODUCT DETAIL</div>
             <h3>시카 판테놀 상세페이지</h3>
             <p>그린 컬러와 제품 이미지를 활용해 성분, 사용감, 제품 정보를 단계적으로 보여주는 상세페이지입니다.</p>
-            <a class="project-link" href="#" aria-label="시카 판테놀 상세페이지 링크를 추가하세요">상세페이지 링크 추가하기 ↗</a>
+            <a class="project-link" href="../Biodance/css/cica-panthenol-detail.html">상세페이지 확인하기 ↗</a>
           </div>
         </article>
         <article class="project-card">
-          <div class="project-visual"><div class="visual-label"><strong>PROCESS</strong><span>RESEARCH TO PUBLISHING</span></div></div>
+          <div class="project-visual contain"><img src="../Burgerkiog/img/illust_bg.png" alt="버거킹 로그인 UI 작업 이미지" loading="lazy"></div>
           <div class="project-info">
             <div class="project-meta">04 · DOCUMENTATION</div>
             <h3>기획 및 디자인 과정 자료</h3>
             <p>리서치, 무드보드, 와이어프레임, 디자인 시스템과 최종 결과물을 정리한 발표 자료입니다.</p>
-            <a class="project-link" href="#" aria-label="발표 자료 링크를 추가하세요">발표 자료 링크 추가하기 ↗</a>
+            <a class="project-link" href="../Burgerkiog/login.html">UI 화면 확인하기 ↗</a>
           </div>
         </article>
       </div>
