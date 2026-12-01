@@ -41,32 +41,6 @@ html{scroll-snap-type:none;scroll-behavior:auto}
 <a class="image-text portfolio" href="https://hanyubin319-max.github.io/firstclass/portfolio/portfolio.html?utm_source=chatgpt.com">PORTFOLIO</a>
 </div>
 </main>
-<script>
-if (window.matchMedia("(min-width: 768px)").matches) {
-  const slides = document.querySelectorAll(".slide-image, .image-wrap");
-  let isMoving = false;
 
-  window.addEventListener("wheel", (event) => {
-    if (Math.abs(event.deltaY) < 10 || isMoving) return;
-
-    event.preventDefault();
-
-    const currentIndex = Math.round(window.scrollY / window.innerHeight);
-    const nextIndex = Math.max(0, Math.min(slides.length - 1, currentIndex + (event.deltaY > 0 ? 1 : -1)));
-
-    if (nextIndex === currentIndex) return;
-
-    isMoving = true;
-    window.scrollTo({
-      top: slides[nextIndex].offsetTop,
-      behavior: "smooth"
-    });
-
-    window.setTimeout(() => {
-      isMoving = false;
-    }, 900);
-  }, { passive: false });
-}
-</script>
 </body>
 </html>
