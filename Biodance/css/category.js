@@ -294,8 +294,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function selectTopCategory(tab) {
     currentPage = 1;
+    const previousTitle = activeTitle;
     activeTitle = tab.dataset.category;
     activeCategory = activeTitle;
+    if (previousTitle === '단품/세트' && activeTitle !== '단품/세트') {
+      setFilter.value = 'all';
+      setFilter.dispatchEvent(new Event('change', { bubbles: true }));
+    }
     configureSortForCategory();
     activeSubcategory = '';
     topTabs.forEach(item => {
