@@ -186,6 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return card.dataset.topCategory === 'Best' && pickImages.includes(imageName);
     }
     if (card.dataset.topCategory !== activeTitle) return false;
+    if (activeTitle === '피부타입별' && activeSubcategory === '모든피부') return true;
     if (activeTitle === '단품/세트') {
       return setFilter.value === 'all' || card.dataset.productType === setFilter.value;
     }
