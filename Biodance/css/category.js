@@ -184,7 +184,8 @@ document.addEventListener('DOMContentLoaded', () => {
       return setFilter.value === 'all' || card.dataset.productType === setFilter.value;
     }
     if (activeTitle === 'Promotion') {
-      return Boolean(activeSubcategory) && card.dataset.promotionGroup === activeSubcategory;
+      if (!activeSubcategory) return true;
+      return card.dataset.promotionGroup === activeSubcategory;
     }
     if (activeTitle === '공식몰 단독기획') return card.dataset.topCategory === activeTitle;
     if (activeSubcategory) {
