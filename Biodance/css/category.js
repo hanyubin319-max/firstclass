@@ -177,7 +177,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (setFilter.value !== 'all' && card.dataset.productType !== setFilter.value) return false;
     if (activeTitle === '전체상품') return true;
     if (activeTitle === 'Promotion' && activeSubcategory === "Woni's Pick") {
-      return Boolean(card.querySelector('.product-label.label-woni-pick'));
+      const pickImages = [
+        'pick-1.png', 'pick-2.png', 'pick-4.png',
+        'pick-5.png', 'pick-6.png', 'pick-7.png', 'pick-8.png'
+      ];
+      const image = card.querySelector('.category-product-image img');
+      const imageName = image?.getAttribute('src')?.split('/').pop() || '';
+      return card.dataset.topCategory === 'Best' && pickImages.includes(imageName);
     }
     if (card.dataset.topCategory !== activeTitle) return false;
     if (activeTitle === '단품/세트') {
@@ -233,7 +239,19 @@ document.addEventListener('DOMContentLoaded', () => {
     currentPage = Math.min(Math.max(1, currentPage), totalPages);
     const pageCards = filteredCards.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
-    cards.forEach(card => { card.hidden = !pageCards.includes(card); });
+    cards.forEach(card => {
+      card.hidden = !pageCards.includes(card);
+      const imageFrame = card.querySelector('.category-product-image');
+      const generatedBadge = imageFrame?.querySelector('[data-generated-woni-badge]');
+      if (generatedBadge) generatedBadge.remove();
+      if (activeTitle === 'Promotion' && activeSubcategory === "Woni's Pick" && pageCards.includes(card) && imageFrame) {
+        const badge = document.createElement('span');
+        badge.className = 'product-label label-woni-pick';
+        badge.dataset.generatedWoniBadge = 'true';
+        badge.textContent = '원이PICK';
+        imageFrame.appendChild(badge);
+      }
+    });
     pageCards.forEach(card => grid.appendChild(card));
     count.textContent = String(filteredCards.length);
     empty.hidden = filteredCards.length !== 0;
