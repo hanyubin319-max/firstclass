@@ -9,6 +9,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const siteHeader = document.querySelector('.site-header');
 
+  // Temporary header links (Real Deep Mask, FAQ) stay on the current page.
+  siteHeader?.addEventListener('click', event => {
+    const temporaryLink = event.target.closest('a[data-no-navigation="true"]');
+    if (temporaryLink) event.preventDefault();
+  });
+
   // A fixed header leaves normal document flow, so reserve its exact height.
   if (siteHeader && !siteHeader.previousElementSibling?.classList.contains('site-header-spacer')) {
     const spacer = document.createElement('div');
