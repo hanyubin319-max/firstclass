@@ -301,6 +301,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setFilter.value = 'all';
       setFilter.dispatchEvent(new Event('change', { bubbles: true }));
     }
+    sort.value = 'recommended';
     configureSortForCategory();
     activeSubcategory = '';
     topTabs.forEach(item => {
